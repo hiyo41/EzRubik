@@ -37,6 +37,20 @@ test('move conventions', () => {
   assert.deepEqual([R(s, 0), R(s, 3), R(s, 6)], ['Y', 'Y', 'Y']);
 });
 
+test('slice turns M, E, S', () => {
+  for (const m of 'MES') {
+    assert.ok(new Cube().alg([m, m, m, m].join(' ')).isSolved(), m + ' x4');
+    assert.ok(new Cube().alg(`${m}' ${m}`).isSolved(), m + " '" );
+  }
+  // M follows L, E follows D, S follows F: with the matching face turns that is a whole-cube rotation.
+  assert.ok(new Cube().alg("R L' M'").isSolved(), 'x rotation');
+  assert.ok(!new Cube().alg("R L' M").isSolved(), 'not solved with M');
+  assert.ok(new Cube().alg("U D' E'").isSolved(), 'y rotation');
+  assert.ok(new Cube().alg("F B' S").isSolved(), 'z rotation');
+  const c = new Cube().move('M');
+  assert.deepEqual([c.face('U')[4], c.face('F')[4], c.face('B')[4], c.face('D')[4]], ['B', 'Y', 'W', 'G']);
+});
+
 test('well-known identities', () => {
   assert.ok(new Cube().alg("R U R' U' ".repeat(6)).isSolved(), 'sexy move x6');
   assert.ok(new Cube().alg("R U U' R'").isSolved());

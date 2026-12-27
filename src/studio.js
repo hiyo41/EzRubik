@@ -40,7 +40,7 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select')) return;
   const k = e.key.toUpperCase();
   if (k === 'BACKSPACE') { e.preventDefault(); session.undo(); }
-  else if (k.length === 1 && 'URFDLB'.includes(k)) session.userMove(k + (e.shiftKey ? "'" : ''));
+  else if (k.length === 1 && 'URFDLBMES'.includes(k)) session.userMove(k + (e.shiftKey ? "'" : ''));
 });
 
 redrawPad = movePad($('#pad'), m => session.userMove(m));

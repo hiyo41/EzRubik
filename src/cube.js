@@ -33,7 +33,11 @@ function quarter(v, n) {
   return [-x[0] + n[0] * d, -x[1] + n[1] * d, -x[2] + n[2] * d];
 }
 
-// One permutation per face: sticker i moves to QUARTER[face][i] on a clockwise turn.
+// One permutation per move: sticker i moves to QUARTER[move][i] on a clockwise turn. Face turns
+// move the 9 stickers with dot(p, n) === 1; slice turns (M, E, S) move the 12 stickers of the
+// middle ring (dot(p, n) === 0) in the same direction as L, D and F respectively.
+const MOVES = [...FACE_LETTERS, 'M', 'E', 'S'];
+const LAYER = { M: 0, E: 0, S: 0 };
 const QUARTER = (() => {
   const pos = [], normal = [], lookup = new Map();
   const key = (p, n) => `${p}|${n}`;
@@ -45,10 +49,11 @@ const QUARTER = (() => {
       normal.push(NORMAL[f]);
     }
   });
-  return FACE_LETTERS.map(f => {
-    const n = NORMAL[f];
-    return pos.map((p, i) => (dot(p, n) === 1 ? lookup.get(key(quarter(p, n), quarter(normal[i], n))) : i));
-  });
+  return Object.fromEntries(MOVES.map(m => {
+    const n = NORMAL[{ M: 'L', E: 'D', S: 'F' }[m] ?? m];
+    const layer = LAYER[m] ?? 1;
+    return [m, pos.map((p, i) => (dot(p, n) === layer ? lookup.get(key(quarter(p, n), quarter(normal[i], n))) : i))];
+  }));
 })();
 
 export class Cube {
@@ -66,8 +71,9 @@ export class Cube {
     return this._s.slice(o, o + 9);
   }
 
+  // Every face is one colour, whatever its centre is (slice turns move the centres).
   isSolved() {
-    return this._s.every((ch, i) => ch === SOLVED_STATE[i]);
+    return this._s.every((ch, i) => ch === this._s[((i / 9) | 0) * 9 + 4]);
   }
 
   clone() {
@@ -76,9 +82,9 @@ export class Cube {
 
   // Apply one token such as R, R' or R2 (clockwise is clockwise looking at that face).
   move(m) {
-    const g = /^([URFDLB])(2|')?$/.exec(m);
+    const g = /^([URFDLBMES])(2|')?$/.exec(m);
     if (!g) throw new Error('Invalid move: ' + m);
-    const p = QUARTER[FACE_LETTERS.indexOf(g[1])];
+    const p = QUARTER[g[1]];
     for (let t = g[2] === '2' ? 2 : g[2] === "'" ? 3 : 1; t > 0; t--) {
       const s = this._s;
       const next = new Array(54);

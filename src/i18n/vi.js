@@ -22,6 +22,7 @@ export default {
     },
     drag: { title: 'Kéo để nhìn', text: 'Kéo ở vùng trống quanh khối Rubik để xoay khối và nhìn từ mọi phía.' },
     turn: { title: 'Kéo một ô để xoay lớp', text: 'Nhấn vào một ô màu rồi kéo sang ô bên cạnh để xoay lớp đó đúng một lần. Trên điện thoại, dùng các nút xoay phía dưới.' },
+    slice: { title: 'Lớp giữa', text: 'Kéo một ô ở hàng hoặc cột giữa của một mặt để xoay lớp nằm giữa hai mặt (M, E, S).' },
     autoRotate: 'Tự xoay',
     open: 'Mở phòng mô phỏng',
     home: 'Về trang hướng dẫn',

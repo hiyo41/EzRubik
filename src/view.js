@@ -7,14 +7,16 @@ import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 import { COLOR_HEX_OF_LETTER } from './cube.js';
 
 // Clockwise quarter turn per face: rotation axis (positive direction) and the layer on it.
-const TURNS = { U: ['y', 1], R: ['x', 1], F: ['z', 1], D: ['y', -1], L: ['x', -1], B: ['z', -1] };
+// [axis, layer]; the slices M, E, S turn the middle layer in the direction of L, D and F.
+const TURNS = { U: ['y', 1], R: ['x', 1], F: ['z', 1], D: ['y', -1], L: ['x', -1], B: ['z', -1], M: ['x', 0], E: ['y', 0], S: ['z', 0] };
+const SLICE_SIGN = { x: -1, y: -1, z: 1 };
 const LETTER_FACE = { W: 'W', R: 'R', G: 'G', Y: 'Y', O: 'O', B: 'B' };
 const STICKER_N = { U: [0, 1, 0], R: [1, 0, 0], F: [0, 0, 1], D: [0, -1, 0], L: [-1, 0, 0], B: [0, 0, -1] };
 const STICKER_ROT = { U: [-Math.PI / 2, 0, 0], D: [Math.PI / 2, 0, 0], R: [0, Math.PI / 2, 0], L: [0, -Math.PI / 2, 0], F: [0, 0, 0], B: [0, Math.PI, 0] };
 const BASE = { U: 0, R: 9, F: 18, D: 27, L: 36, B: 45 };
 const AXES = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
 const FOV = 32 * Math.PI / 180;
-const MOVE_RE = /^\s*([URFDLB])(2|')?\s*$/;
+const MOVE_RE = /^\s*([URFDLBMES])(2|')?\s*$/;
 const _m = new THREE.Matrix4();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
@@ -220,7 +222,7 @@ export class CubeView {
     return new Promise(resolve => {
       const [axis, layer] = TURNS[m[1]];
       this.#queue.push({ axis, layer, resolve, dur: (this.#reduced ? 70 : m[2] === '2' ? 300 : 220) / speed,
-        angle: -(Math.PI / 2) * layer * (m[2] === '2' ? 2 : m[2] === "'" ? -1 : 1) });
+        angle: -(Math.PI / 2) * (layer || SLICE_SIGN[axis]) * (m[2] === '2' ? 2 : m[2] === "'" ? -1 : 1) });
       this.#pump();
     });
   }
@@ -316,10 +318,13 @@ export class CubeView {
     const axis = _b.crossVectors(n, tangent).multiplyScalar(Math.sign(best));
     const name = 'xyz'[[axis.x, axis.y, axis.z].findIndex(c => c !== 0)];
     const coord = Math.round(cubie.position[name]);
-    if (coord === 0) return null; // middle slice: not a face turn
-    const face = Object.keys(TURNS).find(f => TURNS[f][0] === name && TURNS[f][1] === coord);
-    // Positive rotation about the signed axis is counter-clockwise for the face when axis sign == coord.
-    return face + (axis[name] === coord ? "'" : '');
+    // A sticker in the middle row/column turns its slice (M, E, S); otherwise the face it belongs to.
+    const ref = coord || SLICE_SIGN[name];
+    const face = coord
+      ? Object.keys(TURNS).find(f => TURNS[f][0] === name && TURNS[f][1] === coord)
+      : { x: 'M', y: 'E', z: 'S' }[name];
+    // Positive rotation about the signed axis is counter-clockwise for that face (or slice) when axis sign == ref.
+    return face + (axis[name] === ref ? "'" : '');
   }
 
   // ---- loop -------------------------------------------------------------------------------------

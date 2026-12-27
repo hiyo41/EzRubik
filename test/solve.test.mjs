@@ -31,8 +31,13 @@ test('solve: every step reaches its goal and the cube ends solved', () => {
   assert.ok(slowest < 300, 'solver too slow');
 });
 
-test('solved cube: every step done', () => {
+test('solved cube: every step done, also after a slice turn rotated the centres', () => {
   const c = new Cube();
   for (const s of solve(c)) assert.equal(s.moves.length, 0, s.key);
   STEP_KEYS.forEach(k => assert.ok(isStepDone(c, k), k));
+  // M' turns the middle slice; the cube is one colour per face again after the matching turns
+  const turned = new Cube().alg("R L' M'").alg(Cube.scramble(20));
+  const steps = solve(turned);
+  turned.alg(steps.flatMap(s => s.moves).join(' '));
+  assert.ok(turned.isSolved());
 });

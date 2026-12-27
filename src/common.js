@@ -81,7 +81,7 @@ export function movePad(el, onMove) {
   let suffix = '';
   const draw = () => {
     el.innerHTML = `<div class="pad-mod" role="radiogroup" aria-label="${esc(t('studio.pad.title'))}">${[['', 'cw'], ["'", 'ccw'], ['2', 'half']].map(([s, k]) => `<button type="button" role="radio" aria-checked="${s === suffix}" class="${s === suffix ? 'on' : ''}" data-s="${s}">${esc(t('studio.pad.' + k))}</button>`).join('')}</div>
-      <div class="pad-faces">${['R', 'L', 'U', 'D', 'F', 'B'].map(f => `<button type="button" class="chip" data-f="${f}">${f}<small>${esc(suffix)}</small></button>`).join('')}</div>`;
+      <div class="pad-faces">${[...['R', 'L', 'U', 'D', 'F', 'B'], ...['M', 'E', 'S']].map(f => `<button type="button" class="chip" data-f="${f}">${f}<small>${esc(suffix)}</small></button>`).join('')}</div>`;
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { suffix = b.dataset.s; draw(); });
     el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => onMove(b.dataset.f + suffix));
   };

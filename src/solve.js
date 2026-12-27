@@ -1,6 +1,10 @@
 // Beginner layer-by-layer solver in one fixed grip: white on D, yellow on U, green in front,
-// red on the right. Face turns only.
-import { Cube, FACES_COLOR } from './cube.js';
+// red on the right. Face turns only. Colours are read from the cube's centre stickers, so the
+// solver also works after slice turns (M, E, S) have moved the centres.
+import { Cube } from './cube.js';
+
+// Colour of the centre sticker of face f on cube c.
+const cen = (c, f) => c.face(f)[4];
 
 const inverse = moves => moves.slice().reverse().map(m => (m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m + "'"));
 
@@ -14,11 +18,9 @@ const DCORNERS = ['DFR', 'DLF', 'DBL', 'DRB'];
 const UCORNERS = ['URF', 'UFL', 'ULB', 'UBR'];
 const UEDGES = ['UF', 'UR', 'UB', 'UL'];
 const MIDDLE = ['FR', 'FL', 'BL', 'BR'];
-const FACES_OF = slot => [...slot].map(f => FACES_COLOR[f]);
+const FACES_OF = (c, slot) => [...slot].map(f => cen(c, f));
 // "White" here means the colour of the D centre and "yellow" the colour of the U centre, so the
 // solver works on the bottom layer first however the colours are named.
-const BOTTOM = FACES_COLOR.D;
-const TOP = FACES_COLOR.U;
 
 // Facelets of each slot, in the order of the slot name's letters (Kociemba's tables).
 const CORNER = { URF: [8, 9, 20], UFL: [6, 18, 38], ULB: [0, 36, 47], UBR: [2, 45, 11], DFR: [29, 26, 15], DLF: [27, 44, 24], DBL: [33, 53, 42], DRB: [35, 17, 51] };
@@ -29,9 +31,9 @@ const findSlot = (c, colours, table) => {
   const s = c.state;
   return Object.keys(table).find(slot => sameSet(table[slot].map(i => s[i]), colours));
 };
-const slotDone = (c, slot, table) => table[slot].every((i, k) => c.state[i] === FACES_COLOR[slot[k]]);
+const slotDone = (c, slot, table) => table[slot].every((i, k) => c.state[i] === cen(c, slot[k]));
 // Right pieces in the right slots, ignoring twist.
-const slotPlaced = (c, slot, table) => sameSet(table[slot].map(i => c.state[i]), FACES_OF(slot));
+const slotPlaced = (c, slot, table) => sameSet(table[slot].map(i => c.state[i]), FACES_OF(c, slot));
 
 // U^k moves slot U-Y.. to U-rotSide(Y,-k); D^k moves D-Y.. to D-rotSide(Y,k).
 function rotSide(f, k) {
@@ -58,9 +60,9 @@ function crossStep(c, out) {
   for (const X of SIDES) {
     for (let rounds = 0; !slotDone(c, 'D' + X, EDGE); rounds++) {
       if (rounds > 8) throw new Error('Unsolvable cube: white cross');
-      const slot = findSlot(c, [BOTTOM, FACES_COLOR[X]], EDGE);
+      const slot = findSlot(c, [cen(c, 'D'), cen(c, X)], EDGE);
       const [a, b] = slot;
-      const whiteOn = c.state[EDGE[slot][0]] === BOTTOM ? a : b;
+      const whiteOn = c.state[EDGE[slot][0]] === cen(c, 'D') ? a : b;
       if (a === 'U' && whiteOn === 'U') go(turns('U', uShift(slot, 'U' + X)), X + '2');
       else if (a === 'U') {
         // White on the side: drop straight in next to an unsolved neighbour, else via the middle layer.
@@ -108,7 +110,7 @@ function cornersStep(c, out) {
   const go = runner(c, out);
   for (const T of DCORNERS) {
     if (slotDone(c, T, CORNER)) continue;
-    const colours = FACES_OF(T);
+    const colours = FACES_OF(c, T);
     let slot = findSlot(c, colours, CORNER);
     if (slot[0] === 'D') { // twisted or in the wrong bottom slot: kick it up to the top layer
       const k = dShift(slot, 'DFR');
@@ -117,14 +119,14 @@ function cornersStep(c, out) {
     }
     const k = dShift(T, 'DFR');
     go(turns('D', k), turns('U', uShift(slot, 'URF')));
-    go(CORNER_INSERT['URF'[CORNER.URF.findIndex(i => c.state[i] === BOTTOM)]]);
+    go(CORNER_INSERT['URF'[CORNER.URF.findIndex(i => c.state[i] === cen(c, 'D'))]]);
     go(turns('D', -k));
   }
 }
 
 // Standard second-layer inserts (edge at UF goes to FR / FL); side colour on F decides.
-function insertAlg(Y, upColour) {
-  if (FACES_COLOR[RIGHT[Y]] === upColour) return ['U', RIGHT[Y], "U'", RIGHT[Y] + "'", "U'", Y + "'", 'U', Y];
+function insertAlg(c, Y, upColour) {
+  if (cen(c, RIGHT[Y]) === upColour) return ['U', RIGHT[Y], "U'", RIGHT[Y] + "'", "U'", Y + "'", 'U', Y];
   return ["U'", LEFT[Y] + "'", 'U', LEFT[Y], 'U', Y, "U'", Y + "'"];
 }
 
@@ -133,23 +135,23 @@ function middleStep(c, out) {
   const go = runner(c, out);
   for (const S of MIDDLE) {
     if (slotDone(c, S, EDGE)) continue;
-    const colours = FACES_OF(S);
+    const colours = FACES_OF(c, S);
     let slot = findSlot(c, colours, EDGE);
     if (slot[0] !== 'U') { // stuck in the middle layer: the insert aimed at its own slot kicks it out
       const side = RIGHT[slot[0]] === slot[1] ? RIGHT[slot[0]] : LEFT[slot[0]];
-      go(insertAlg(slot[0], FACES_COLOR[side]));
+      go(insertAlg(c, slot[0], cen(c, side)));
       slot = findSlot(c, colours, EDGE);
     }
-    const Y = SIDES.find(f => FACES_COLOR[f] === c.state[EDGE[slot][1]]);
+    const Y = SIDES.find(f => cen(c, f) === c.state[EDGE[slot][1]]);
     go(turns('U', uShift(slot, 'U' + Y)));
-    go(insertAlg(Y, c.state[EDGE['U' + Y][0]]));
+    go(insertAlg(c, Y, c.state[EDGE['U' + Y][0]]));
   }
 }
 
 // Step 4: yellow cross with F R U R' U' F', holding a line across (left to right) or an L at the back-left.
 const CROSS_ALG = 'F R U R\' U\' F\''.split(' ');
 function crossSetup(c) {
-  const lit = UEDGES.filter(s => c.state[EDGE[s][0]] === TOP).map(s => s[1]);
+  const lit = UEDGES.filter(s => c.state[EDGE[s][0]] === cen(c, 'U')).map(s => s[1]);
   if (lit.length !== 2) return 0;
   const line = RIGHT[RIGHT[lit[0]]] === lit[1];
   const target = line ? ['L', 'R'] : ['L', 'B'];
@@ -157,7 +159,7 @@ function crossSetup(c) {
 }
 function ollEdgesStep(c, out) {
   const go = runner(c, out);
-  const done = () => UEDGES.every(s => c.state[EDGE[s][0]] === TOP);
+  const done = () => UEDGES.every(s => c.state[EDGE[s][0]] === cen(c, 'U'));
   for (let i = 0; i < 4 && !done(); i++) {
     const k = crossSetup(c);
     go(turns('U', k), CROSS_ALG, turns('U', -k));
@@ -193,7 +195,7 @@ const SWAP_ALG = "R U R' U' R' F R2 U' R' U' R U R' F'".split(' ');
 const cornersPlaced = c => UCORNERS.every(s => slotPlaced(c, s, CORNER));
 // Parity of the permutation that maps each slot to the home slot of the piece sitting in it.
 function permutationOdd(c, table, slots) {
-  const home = slots.map(s => slots.findIndex(h => sameSet(FACES_OF(h), table[s].map(i => c.state[i]))));
+  const home = slots.map(s => slots.findIndex(h => sameSet(FACES_OF(c, h), table[s].map(i => c.state[i]))));
   let cycles = 0;
   const seen = slots.map(() => false);
   slots.forEach((_, i) => { if (!seen[i]) { cycles++; for (let j = i; !seen[j]; j = home[j]) seen[j] = true; } });
@@ -212,7 +214,7 @@ function ollCornersStep(c, out) {
   const go = runner(c, out);
   let total = 0;
   for (let i = 0; ; i++) {
-    const bad = UCORNERS.find(s => c.state[CORNER[s][0]] !== TOP);
+    const bad = UCORNERS.find(s => c.state[CORNER[s][0]] !== cen(c, 'U'));
     if (!bad) break;
     if (i > 3) throw new Error('Unsolvable cube: orient yellow corners');
     const k = uShift(bad, 'URF');
@@ -227,7 +229,7 @@ function ollCornersStep(c, out) {
 function twistUps(c, n) {
   const t = c.clone();
   for (let i = 0; i < n; i++) t.alg("R' D' R D");
-  return t.state[CORNER.URF[0]] === TOP;
+  return t.state[CORNER.URF[0]] === cen(c, 'U');
 }
 
 // Step 7: cycle three top edges (R U' R U R U R U' R' U' R2) until each matches its centres.
@@ -255,7 +257,7 @@ export function solve(cube) {
 // Whether a step's goal holds (assuming, and checking, that the earlier steps are complete).
 export function isStepDone(cube, key) {
   const c = cube;
-  const yellowUp = (table, slots) => slots.every(s => c.state[table[s][0]] === TOP);
+  const yellowUp = (table, slots) => slots.every(s => c.state[table[s][0]] === cen(c, 'U'));
   switch (key) {
     case 'cross': return SIDES.every(X => slotDone(c, 'D' + X, EDGE));
     case 'corners': return isStepDone(c, 'cross') && DCORNERS.every(s => slotDone(c, s, CORNER));
