@@ -173,40 +173,40 @@ export default {
           'Nếu hình có thay đổi nhưng không bao giờ thành chữ thập → hình đã không được canh trước một vòng nào đó. Hãy canh hình trước mỗi vòng, không chỉ trước vòng đầu.',
         ],
       },
-      pllCorners: {
-        title: 'Đặt các viên góc vàng đúng chỗ',
-        goal: 'Mỗi viên góc vàng nằm giữa hai viên giữa tương ứng. Các viên góc có thể vẫn bị xoay sai, nên mặt vàng chưa hoàn thành.',
+      ollCorners: {
+        title: 'Xoay các viên góc vàng lên',
+        goal: 'Cả bốn ô vàng ở góc đều hướng lên, nên cả mặt vàng đồng một màu. Các viên góc có thể chưa đúng chỗ.',
         body:
-          '<p>Một viên góc đúng chỗ khi hai màu bên của nó khớp với hai viên giữa kề bên. Chưa cần quan tâm ô vàng đang hướng về phía nào.</p>' +
-          "<p>Xoay mặt vàng cho tới khi có một viên góc đúng chỗ. Đưa viên đó về góc trước-phải, rồi xoay ba viên còn lại bằng <code>U R U' L' U R' U' L</code>. Chuỗi ngược <code>L' U R U' L U R' U'</code> xoay chúng theo chiều kia; hãy dùng chiều nào đưa chúng về gần đúng chỗ hơn. Nếu chưa có viên góc nào đúng chỗ, hãy làm một vòng xoay rồi nhìn lại xem đã có viên nào đúng chỗ để canh chưa.</p>" +
-          '<p>Sau mỗi vòng, chỉ xoay mặt vàng để đưa một viên đã đúng chỗ về lại góc trước-phải trước vòng tiếp theo. Tối đa hai vòng là đủ. Nút chỉ nước tiếp theo sẽ chọn các nước xoay mặt vàng và chiều xoay vòng cho bạn.</p>',
-        alg: "U R U' L' U R' U' L — giữ nguyên viên trước-phải và xoay ba viên còn lại. Chuỗi ngược: L' U R U' L U R' U'. Tối đa hai vòng kèm các nước xoay mặt vàng.",
+          '<p>Chỉ nhìn bốn góc của mặt vàng và đếm xem có bao nhiêu ô vàng hướng lên: có thể là không, một hoặc hai; ba là không thể. Chưa cần các viên góc đúng chỗ.</p>' +
+          "<p>Mỗi hình dạng có một chuỗi riêng, và hướng dẫn sẽ chọn đúng chuỗi giúp bạn. Hai chuỗi đầu là chuỗi bạn dùng nhiều nhất: <code>R U R' U R U2 R'</code> (một ô vàng hướng lên, về phía bạn) và <code>R U2 R' U' R U' R'</code> (một ô vàng hướng lên, quay ra xa bạn). Cả hai đều có bảy nước.</p>" +
+          '<p>Đôi khi cần xoay hình dạng trước. Hướng dẫn sẽ hiển thị nước xoay đó, luôn là xoay mặt vàng mà thôi. Rồi làm chuỗi. Sau nước cuối cùng, cả bốn ô vàng đều hướng lên.</p>',
+        alg: "Một ô hướng lên: R U R' U R U2 R' hoặc R U2 R' U' R U' R'. Hai ô hướng lên: R' F R B' R' F' R B hoặc R2 D' R U2 R' D R U2 R. Không ô nào hướng lên: R U2 R2 U' R2 U' R2 U2 R hoặc R U R' U R U' R' U R U2 R'. Mỗi chuỗi chỉ cần tối đa một nước canh mặt vàng.",
         tips: [
-          'Nếu mọi viên góc đều đúng chỗ nhưng các ô vàng lại hướng ra mặt bên → các viên đã đúng vị trí, chỉ chưa được xoay. Bước này đã xong, việc xoay là bước tiếp theo.',
-          'Nếu chưa có viên góc nào đúng chỗ → làm một vòng xoay ở bất kỳ vị trí nào rồi nhìn lại; thường sẽ có một viên đúng chỗ. Canh viên đó về trước-phải rồi tiếp tục.',
-          'Nếu có hai viên góc đúng chỗ → hai viên còn lại chưa vào chỗ. Hãy kiểm tra viên trước-phải có phải một trong hai viên đúng chỗ trước mỗi vòng; nút chỉ nước tiếp theo sẽ chọn cách canh và chiều xoay phù hợp.',
-          'Nếu bạn xoay cả khối để đưa viên góc về trước-phải → hãy xoay mặt vàng thay thế. Mặt trắng vẫn ở dưới và xanh lá vẫn ở phía trước.',
-          'Nếu các viên góc cứ di chuyển mãi mà không vào đúng chỗ → khi dùng chuỗi xoay vòng, hãy kiểm tra viên góc ở trước-phải có thật sự đúng chỗ trước khi bắt đầu hay không. Nếu chưa đúng, chuỗi sẽ xoay nhầm ba viên khác.',
-          'Nếu viên góc đúng chỗ nhưng "bị ngược" → vẫn được tính là đã đúng vị trí. Một viên đúng vị trí khi hai màu bên của nó khớp, bất kể ô vàng hướng về đâu.',
-          'Nếu mặt trắng hoặc tầng giữa bị hỏng → nước xoay L sai chiều. L\' là xoay ngược chiều kim đồng hồ của mặt trái, như khi bạn nhìn thẳng vào mặt trái. Hãy hoàn tác và thử lại.',
+          'Nếu không phân biệt được hình dạng → hãy đếm các ô vàng hướng lên ở bốn góc. Hướng dẫn tự đọc khối Rubik, nên bạn chỉ cần làm theo các nước nó hiển thị.',
+          'Nếu các viên góc đổi chỗ sau chuỗi → đó là điều bình thường. Bước này chỉ xoay các ô vàng lên. Việc đặt góc đúng chỗ là bước tiếp theo.',
+          'Nếu không có ô vàng nào hướng lên → mặt vàng chưa được canh trước, hoặc chuỗi thuộc về hình dạng khác. Hãy hoàn tác rồi làm theo hướng dẫn từng nước một.',
+          'Nếu chữ thập vàng hoặc mặt trắng bị hỏng → một nước xoay sai chiều. R là chiều kim đồng hồ khi nhìn vào mặt phải. Hãy hoàn tác và thử lại.',
+          'Nếu cả bốn góc đã hướng lên nhưng các viên bị trộn chỗ → bước này đã xong. Hãy sang bước tiếp theo; mặt vàng giữ nguyên từ giờ trở đi.',
+          'Nếu bạn nghiêng khối để nhìn mặt vàng → hãy đặt lại: trắng ở dưới, xanh lá ở trước, vàng ở trên. Các chuỗi chỉ đúng với tư thế đó.',
+          'Nếu bạn không muốn học sáu chuỗi → chỉ cần học hai chuỗi đầu. Mọi hình dạng đều giải được bằng cách lặp lại chúng, và hướng dẫn vẫn chỉ từng nước.',
         ],
       },
-      ollCorners: {
-        title: 'Xoay các viên góc vàng',
-        goal: 'Cả mặt vàng đồng một màu.',
+      pllCorners: {
+        title: 'Đặt các viên góc vàng đúng chỗ',
+        goal: 'Mỗi viên góc vàng nằm giữa hai viên giữa tương ứng, và mặt vàng vẫn hoàn chỉnh.',
         body:
-          "<p>Bước này xoay từng viên góc cho tới khi ô vàng của nó hòa vào mặt vàng. Một chuỗi ngắn làm được việc đó: <code>R' D' R D</code>. Chuỗi ngược của nó là <code>D' R' D R</code>, xoay theo chiều kia.</p>" +
-          "<p>Xoay mặt vàng cho một viên góc còn cần xoay nằm ở trước-phải. Nếu ô vàng của viên đó hướng sang phải, làm <code>R' D' R D</code> hai lần. Nếu ô vàng hướng ra trước, làm chuỗi ngược <code>D' R' D R</code> hai lần (làm chuỗi đầu bốn lần cũng được). Khi ô vàng của viên đó đã hòa vào mặt vàng, dừng lại, chỉ xoay mặt vàng để đưa viên chưa giải tiếp theo về trước-phải, và lặp lại.</p>" +
-          '<p>Phần còn lại của khối sẽ trông như bị xáo trộn trong lúc bạn làm. Không sao cả. Đừng dừng giữa chừng và đừng xoay mặt nào khác giữa hai viên góc. Khối Rubik sẽ tự hàn gắn khi viên góc cuối cùng được xoay xong.</p>',
-        alg: "R' D' R D hai lần khi ô vàng của viên góc hướng sang phải; D' R' D R hai lần khi ô vàng hướng ra trước (chuỗi ngược). Rồi xoay mặt vàng để đưa viên góc chưa giải tiếp theo về trước-phải.",
+          '<p>Một viên góc đúng chỗ khi hai màu bên của nó khớp với hai viên giữa kề bên. Các ô vàng đã hướng lên và giữ nguyên như vậy trong bước này.</p>' +
+          "<p>Xoay mặt vàng cho tới khi có ít nhất một viên góc đúng chỗ. Đưa viên đã đúng chỗ về góc trước-phải, rồi xoay ba viên còn lại bằng <code>R' F R' B2 R F' R' B2 R2</code>. Chuỗi ngược <code>R2 B2 R F R' B2 R F' R</code> xoay chúng theo chiều kia; hãy dùng chiều nào đưa chúng về đúng chỗ. Nếu chưa có viên góc nào đúng chỗ, hãy làm một vòng xoay rồi nhìn lại.</p>" +
+          '<p>Sau mỗi vòng, chỉ xoay mặt vàng để đưa một viên đã đúng chỗ về lại góc trước-phải trước vòng tiếp theo. Tối đa hai vòng là đủ. Nút chỉ nước tiếp theo sẽ chọn các nước xoay mặt vàng và chiều xoay vòng cho bạn.</p>',
+        alg: "R' F R' B2 R F' R' B2 R2 — giữ nguyên viên trước-phải và xoay ba viên còn lại. Chuỗi ngược: R2 B2 R F R' B2 R F' R. Tối đa hai vòng kèm các nước xoay mặt vàng.",
         tips: [
-          'Nếu khối trông như bị xáo trộn sau vài vòng → cứ tiếp tục. Lúc này chỉ có mặt vàng đang được giải; phần còn lại sẽ trở lại khi viên góc cuối cùng được xoay xong.',
-          'Nếu bạn xoay cả khối để với tới viên góc tiếp theo → đừng làm vậy. Chỉ xoay mặt vàng. Xoay cả khối sẽ đổi mặt trước, và chuỗi nước không còn đúng nữa.',
-          "Nếu ô vàng vẫn hướng ra bên sau hai vòng → hãy kiểm tra đã chọn đúng chiều theo mặt mà ô vàng đang hướng tới chưa: hướng sang phải dùng R' D' R D hai lần, hướng ra trước dùng D' R' D R hai lần. Nếu làm ngược chiều thì sẽ cần bốn vòng.",
-          'Nếu mặt vàng đã xong nhưng phần khác của khối lộn xộn → bạn đã xoay mặt khác giữa hai viên góc, hoặc dừng trước khi viên cuối cùng xong. Hãy hoàn tác về đầu bước này và làm lại mà không ngắt quãng.',
-          'Nếu viên góc ở trước-phải đã có màu vàng → hãy để yên nó. Xoay mặt vàng để đưa một viên chưa giải đến đó. Xoay viên đã xong sẽ làm hỏng viên đó.',
-          'Nếu các nước đi có vẻ ngược → kiểm tra dấu phẩy trên đầu. R\' và D\' là xoay ngược chiều kim đồng hồ của mặt phải và mặt dưới, như khi bạn nhìn thẳng vào từng mặt.',
-          'Nếu bị lạc giữa chừng → dùng Hoàn tác để quay về đầu bước này, chứ không phải về đầu lượt giải. Mọi thứ bạn làm trước bước này vẫn an toàn.',
+          'Nếu mọi viên góc đều nằm giữa các viên giữa đúng → bước này đã xong. Hãy nhìn hai màu bên của từng viên góc; ô vàng đã hướng lên sẵn.',
+          'Nếu chưa có viên góc nào đúng chỗ → làm một vòng xoay ở bất kỳ vị trí nào rồi nhìn lại; sẽ có ít nhất một viên đúng chỗ. Canh viên đó về trước-phải rồi tiếp tục.',
+          'Nếu chỉ có một viên góc đúng chỗ → đó là bình thường. Hãy kiểm tra viên đó nằm ở trước-phải trước mỗi vòng; nút chỉ nước tiếp theo sẽ chọn cách canh và chiều xoay phù hợp.',
+          'Nếu bạn xoay cả khối để đưa viên góc về trước-phải → hãy xoay mặt vàng thay thế. Mặt trắng vẫn ở dưới và xanh lá vẫn ở phía trước.',
+          'Nếu một ô vàng không còn hướng lên → một nước trong chuỗi xoay vòng đi sai chiều. Hãy hoàn tác về đầu bước này; chuỗi xoay vòng không bao giờ làm xoay viên góc.',
+          'Nếu B2 thấy lạ → xoay mặt sau hai lần, theo chiều nào cũng được. B là mặt hướng ra xa bạn, và xoay đôi giống nhau ở cả hai chiều.',
+          'Nếu các viên góc cứ di chuyển mãi mà không vào đúng chỗ → hãy kiểm tra viên góc ở trước-phải có thật sự đúng chỗ trước khi xoay vòng hay không. Nếu chưa đúng, chuỗi sẽ xoay nhầm ba viên khác.',
         ],
       },
       pllEdges: {
@@ -215,8 +215,9 @@ export default {
         body:
           '<p>Ba viên cạnh vàng đang lệch, hoặc cả bốn. Xoay mặt vàng cho ít nhất một viên cạnh nằm giữa hai viên giữa trùng với hai màu của nó. Thường thì đã có sẵn một viên đúng.</p>' +
           "<p>Đặt viên đúng đó ở phía sau và xoay ba viên còn lại bằng <code>R U' R U R U R U' R' U' R2</code>. Chuỗi ngược <code>R2 U R U R' U' R' U' R' U R'</code> xoay chúng theo chiều kia. Kiểm tra khối: nếu chưa xong, hãy canh lại một viên đúng ở phía sau và dùng dạng phù hợp — tối đa hai vòng.</p>" +
-          '<p>Nếu cả bốn viên đều sai, hãy làm một vòng ở bất kỳ vị trí rồi nhìn lại; thường sẽ có một viên đúng. Khi đó đặt viên đúng ở phía sau và tiếp tục. Hướng dẫn cũng xoay mặt vàng ở cuối để canh lại các viên góc.</p>',
-        alg: "R U' R U R U R U' R' U' R2 — giữ viên cạnh phía sau và di chuyển ba viên còn lại. Chuỗi ngược: R2 U R U R' U' R' U' R' U R'. Kèm các nước xoay mặt vàng, tối đa hai vòng.",
+          '<p>Nếu cả bốn viên đều sai, hãy làm một vòng ở bất kỳ vị trí rồi nhìn lại; thường sẽ có một viên đúng. Khi đó đặt viên đúng ở phía sau và tiếp tục. Hướng dẫn cũng xoay mặt vàng ở cuối để canh lại các viên góc.</p>' +
+          "<p>Một hình dạng có lối tắt. Khi hai cặp viên cạnh đối diện cần đổi chỗ cho nhau, hướng dẫn dùng <code>R2 U2 R U2 R2 U2 R2 U2 R U2 R2</code> một lần, sau khi xoay mặt vàng để canh các cặp thẳng hàng.</p>",
+        alg: "R U' R U R U R U' R' U' R2 — giữ viên cạnh phía sau và di chuyển ba viên còn lại. Chuỗi ngược: R2 U R U R' U' R' U' R' U R'. Đổi hai cặp đối diện bằng R2 U2 R U2 R2 U2 R2 U2 R U2 R2. Kèm các nước xoay mặt vàng, tối đa hai vòng.",
         tips: [
           'Nếu làm chuỗi mà khối chưa xong → vẫn còn một viên cạnh sai chỗ. Xoay mặt vàng để tìm viên đúng, đặt nó ở phía sau, và dùng dạng xoay ba viên còn lại theo đúng chiều.',
           'Nếu không tìm thấy viên nào đúng → làm một vòng ở bất kỳ vị trí, rồi nhìn lại. Thường sẽ có một viên đúng.',
@@ -224,6 +225,7 @@ export default {
           'Nếu mặt trắng bị tách rời → nước xoay mặt phải sai chiều, hoặc bạn quên R2 ở cuối (hay R2 ở đầu của dạng ngược). Hãy hoàn tác và đếm: tổng cộng mười một nước, một đầu là nửa vòng.',
           'Nếu khối đã giải xong chỉ trừ mặt vàng bị xoay lệch → chỉ cần xoay mặt vàng cho thẳng lại. Bạn đã làm được rồi.',
           'Nếu bạn xoay khối để đưa viên cạnh về phía sau → hãy xoay mặt vàng thay thế. Mặt trắng vẫn ở dưới và xanh lá vẫn ở trước.',
+          'Nếu hướng dẫn hiển thị một chuỗi toàn nước xoay đôi → đó là lối tắt cho hai cặp đối diện. Chỉ có hai nước R xoay một lần; các nước còn lại đều là xoay đôi nên chiều nào cũng được.',
           'Nếu hai vòng vẫn chưa giải xong → kiểm tra viên cạnh ở phía sau có khớp cả hai viên giữa trước mỗi vòng hay không. Một viên "gần đúng" chỉ trông đúng từ một mặt.',
         ],
       },

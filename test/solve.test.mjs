@@ -22,7 +22,8 @@ test('solve: every step reaches its goal and the cube ends solved', () => {
     assert.ok(n < 220, `solution too long: ${n}`);
     assert.ok(steps[0].moves.length <= 8, `cross too long: ${steps[0].moves.length}`);
     assert.ok(steps[3].moves.length <= 13, `ollEdges too long: ${steps[3].moves.length}`);
-    assert.ok(steps[4].moves.length <= 17, `pllCorners too long: ${steps[4].moves.length}`);
+    assert.ok(steps[4].moves.length <= 16, `ollCorners too long: ${steps[4].moves.length}`);
+    assert.ok(steps[5].moves.length <= 20, `pllCorners too long: ${steps[5].moves.length}`);
     assert.ok(steps[6].moves.length <= 24, `pllEdges too long: ${steps[6].moves.length}`);
     steps.forEach((s, k) => {
       c.alg(s.moves.join(' '));

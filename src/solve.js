@@ -8,7 +8,7 @@ const cen = (c, f) => c.face(f)[4];
 
 const inverse = moves => moves.slice().reverse().map(m => (m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m + "'"));
 
-export const STEP_KEYS = ['cross', 'corners', 'middle', 'ollEdges', 'pllCorners', 'ollCorners', 'pllEdges'];
+export const STEP_KEYS = ['cross', 'corners', 'middle', 'ollEdges', 'ollCorners', 'pllCorners', 'pllEdges'];
 
 const SIDES = ['F', 'R', 'B', 'L'];
 // U clockwise sends F's top row to L; D clockwise sends DF to DR.
@@ -291,15 +291,16 @@ function ollEdgesStep(c, out) {
   if (!UEDGES.every(s => c.state[EDGE[s][0]] === cen(c, 'U'))) throw new Error('Unsolvable cube: yellow cross');
 }
 
-// Step 5: place yellow corners using the guide's corner 3-cycle, its reverse and U turns.
-// Only the 24 corner permutations exist, so a tiny Dijkstra plan is cached per one.
-const CORNER_ALG = "U R U' L' U R' U' L".split(' ');
+// Step 6: place the yellow corners (now all facing up) with a corner 3-cycle, its reverse and
+// U turns. The cycle never twists a corner, so the yellow face stays finished. Only the 24
+// corner permutations exist, so a tiny Dijkstra plan is cached per one.
+const CORNER_ALG = "R' F R' B2 R F' R' B2 R2".split(' ');
 const CORNER_ALG_INV = inverse(CORNER_ALG);
 const cornersPlaced = c => UCORNERS.every(s => slotPlaced(c, s, CORNER));
 const applyMap = (p, map) => map.map(i => p[i]);
 const U_CORNER_MAP = [3, 0, 1, 2];
-const CORNER_ALG_MAP = [0, 2, 3, 1];
-const CORNER_ALG_INV_MAP = [0, 3, 1, 2];
+const CORNER_ALG_MAP = [3, 1, 0, 2];
+const CORNER_ALG_INV_MAP = [2, 1, 3, 0];
 const cornerPlans = new Map();
 function pllCornerPlan(p) {
   const key = p.join('');
@@ -315,8 +316,8 @@ function pllCornerPlan(p) {
     if (curKey === goal) break;
     const moves = [
       ...[1, 2, 3].map(k => [applyMap(cur, uMaps[k - 1]), 1, turns('U', k)]),
-      [applyMap(cur, CORNER_ALG_MAP), 8, CORNER_ALG],
-      [applyMap(cur, CORNER_ALG_INV_MAP), 8, CORNER_ALG_INV],
+      [applyMap(cur, CORNER_ALG_MAP), 9, CORNER_ALG],
+      [applyMap(cur, CORNER_ALG_INV_MAP), 9, CORNER_ALG_INV],
     ];
     for (const [np, w, tokens] of moves) {
       const nk = np.join(''), nd = d + w;
@@ -338,35 +339,69 @@ function pllCornersStep(c, out) {
   go(pllCornerPlan(p));
 }
 
-// Step 6: twist each yellow corner at URF. Two rounds of R' D' R D (or its reverse D' R' D R)
-// are enough for every corner; the reverse direction replaces four forward rounds.
-function ollCornersStep(c, out) {
-  const go = runner(c, out);
-  let total = 0;
-  for (let i = 0; ; i++) {
-    const bad = UCORNERS.find(s => c.state[CORNER[s][0]] !== cen(c, 'U'));
-    if (!bad) break;
-    if (i > 3) throw new Error('Unsolvable cube: orient yellow corners');
-    const k = uShift(bad, 'URF');
-    go(turns('U', k));
-    total += k;
-    if (twistUps(c, 2)) for (let n = 0; n < 2; n++) go("R'", "D'", 'R', 'D');
-    else for (let n = 0; n < 2; n++) go("D'", "R'", 'D', 'R');
-  }
-  go(turns('U', -total));
+// Step 5: turn the yellow corners up. One of six short sequences covers each of the seven
+// shapes the yellow corners can make (the seventh shape is already done); the guide adds a
+// U setup when the shape must be turned first. The state is the twist of the four U corners
+// (27 possibilities), so a small Dijkstra plan is cached per one.
+// For each U slot: the slot whose corner arrives there, and the twist it gains.
+function cornerAction(alg) {
+  const c = new Cube().alg(Array.isArray(alg) ? alg.join(' ') : alg);
+  return UCORNERS.map(d => {
+    const key = CORNER[d].map(i => c.state[i]).sort().join();
+    const src = UCORNERS.findIndex(s => CORNER[s].map(i => SOLVED_STATE[i]).sort().join() === key);
+    // The slot's first sticker is its yellow one, so the twist is where that colour sits.
+    return [src, CORNER[d].findIndex(i => c.state[i] === SOLVED_STATE[CORNER[UCORNERS[src]][0]])];
+  });
 }
-function twistUps(c, n) {
-  const t = c.clone();
-  for (let i = 0; i < n; i++) t.alg("R' D' R D");
-  return t.state[CORNER.URF[0]] === cen(c, 'U');
+const SUNE_TURN = cornerAction('U');
+// One sequence per shape: one yellow up (two shapes), two up (two shapes), none up (two shapes).
+const TWIST_ALGS = ["R U R' U R U2 R'", "R U2 R' U' R U' R'", "R' F R B' R' F' R B", "R2 D' R U2 R' D R U2 R", "R U2 R2 U' R2 U' R2 U2 R", "R U R' U R U' R' U R U2 R'"]
+  .map(alg => { const tokens = alg.split(' '); return [tokens, cornerAction(tokens)]; });
+const applyTwist = (t, action) => action.map(([src, add]) => (t[src] + add) % 3);
+const cornerTwist = c => UCORNERS.map(s => CORNER[s].findIndex(i => c.state[i] === cen(c, 'U')));
+const cornerTwistPlans = new Map();
+function ollCornerPlan(twist) {
+  const key = twist.join(''), goal = '0000';
+  if (cornerTwistPlans.has(key)) return cornerTwistPlans.get(key);
+  const dist = new Map([[key, 0]]), prev = new Map(), queue = [[0, twist, key]];
+  while (queue.length) {
+    let bi = 0;
+    for (let i = 1; i < queue.length; i++) if (queue[i][0] < queue[bi][0]) bi = i;
+    const [d, cur, curKey] = queue.splice(bi, 1)[0];
+    if (d > dist.get(curKey)) continue;
+    if (curKey === goal) break;
+    let turned = cur;
+    for (let k = 0; k < 4; turned = applyTwist(turned, SUNE_TURN), k++) {
+      for (const [alg, action] of TWIST_ALGS) {
+        const next = applyTwist(turned, action), nk = next.join(''), nd = d + alg.length + (k ? 1 : 0);
+        if (nd < (dist.get(nk) ?? Infinity)) {
+          dist.set(nk, nd); prev.set(nk, [curKey, [...turns('U', k), ...alg]]); queue.push([nd, next, nk]);
+        }
+      }
+    }
+  }
+  const plan = [];
+  for (let k = goal; k !== key; k = prev.get(k)[0]) plan.unshift(prev.get(k)[1]);
+  const flat = plan.flat();
+  cornerTwistPlans.set(key, flat);
+  return flat;
+}
+function ollCornersStep(c, out) {
+  const twist = cornerTwist(c);
+  if (twist.some(t => t < 0)) throw new Error('Unsolvable cube: orient yellow corners');
+  runner(c, out)(ollCornerPlan(twist));
+  if (UCORNERS.some(s => c.state[CORNER[s][0]] !== cen(c, 'U'))) throw new Error('Unsolvable cube: orient yellow corners');
 }
 
 // Step 7: cycle yellow edges with R U' R U R U R U' R' U' R2 or its reverse, plus U setups.
+// When two opposite pairs have to trade places, R2 U2 R U2 R2 U2 R2 U2 R U2 R2 does it in one go.
 // Plan over the 24 edge permutations and the net U rotation so the corners come back aligned.
 const EDGE_ALG = "R U' R U R U R U' R' U' R2".split(' ');
 const EDGE_ALG_INV = inverse(EDGE_ALG);
 const EDGE_ALG_MAP = [3, 0, 2, 1];
 const EDGE_ALG_INV_MAP = [1, 3, 2, 0];
+const EDGE_H = 'R2 U2 R U2 R2 U2 R2 U2 R U2 R2'.split(' ');
+const EDGE_H_MAP = [2, 3, 0, 1];
 const EDGE_U_MAP = [1, 2, 3, 0];
 const edgeUPlans = [EDGE_U_MAP, applyMap(EDGE_U_MAP, EDGE_U_MAP), applyMap(applyMap(EDGE_U_MAP, EDGE_U_MAP), EDGE_U_MAP)];
 const edgePlans = new Map();
@@ -385,6 +420,7 @@ function pllEdgePlan(p) {
       ...[1, 2, 3].map(k => [applyMap(cur, edgeUPlans[k - 1]), (r + k) % 4, 1, turns('U', k)]),
       [applyMap(cur, EDGE_ALG_MAP), r, 11, EDGE_ALG],
       [applyMap(cur, EDGE_ALG_INV_MAP), r, 11, EDGE_ALG_INV],
+      [applyMap(cur, EDGE_H_MAP), r, 11, EDGE_H],
     ];
     for (const [np, nr, w, tokens] of moves) {
       const nk = np.join('') + nr, nd = d + w;
@@ -430,8 +466,8 @@ export function isStepDone(cube, key) {
     case 'corners': return isStepDone(c, 'cross') && DCORNERS.every(s => slotDone(c, s, CORNER));
     case 'middle': return isStepDone(c, 'corners') && MIDDLE.every(s => slotDone(c, s, EDGE));
     case 'ollEdges': return isStepDone(c, 'middle') && yellowUp(EDGE, UEDGES);
-    case 'pllCorners': return isStepDone(c, 'ollEdges') && cornersPlaced(c);
-    case 'ollCorners': return isStepDone(c, 'pllCorners') && yellowUp(CORNER, UCORNERS);
+    case 'ollCorners': return isStepDone(c, 'ollEdges') && yellowUp(CORNER, UCORNERS);
+    case 'pllCorners': return isStepDone(c, 'ollCorners') && cornersPlaced(c);
     case 'pllEdges': return c.isSolved();
     default: throw new Error('Unknown step: ' + key);
   }

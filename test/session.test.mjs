@@ -211,14 +211,14 @@ test('session: plan keeps following cached moves through temporary step breakage
 });
 
 test('session: plan marks a step done only when the steps before it are done', () => {
-  // The last step needs no moves here while the cross is still open.
+  // The yellow-corner step needs no moves here while the yellow cross is still open.
   const session = createSession(() => {}, StubView);
-  for (const m of "R' L2 U F' L2 U' L' F B' L2 F U F' R D2 F L2 B2 L2 R".split(' ')) session.userMove(m);
+  for (const m of "R2 D2 U2 F U2 B' F' D2 L' F2 U2 B' R2 U' F U' L D2 R' F".split(' ')) session.userMove(m);
   const steps = session.plan();
-  assert.equal(steps[0].done, false);
-  assert.equal(steps[6].moves.length, 0);
-  assert.equal(steps[6].done, false);
-  assert.ok(steps.every(s => !s.done));
+  assert.equal(steps[3].done, false);
+  assert.equal(steps[4].moves.length, 0);
+  assert.equal(steps[4].done, false);
+  assert.ok(steps.slice(3).every(s => !s.done));
 });
 
 test('session: running the cached plan solves every step from the guide', async () => {
