@@ -2,7 +2,7 @@
 
 A static site that teaches you to solve a 3×3 Rubik's cube: an interactive 3D cube, a beginner guide that reads your cube and shows the next move, the basics (pieces, colours, notation), the story of the cube and a glossary. English and Tiếng Việt.
 
-Live at https://hiyo41.github.io/ezrubik/ (GitHub Pages).
+Live at https://hiyo41.github.io/EzRubik/ (GitHub Pages).
 
 Pages: `index.html` is the guide; `studio.html` is the stand-alone simulator (phone-friendly).
 
