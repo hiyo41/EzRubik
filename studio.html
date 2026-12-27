@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" data-i18n-attr="content:meta.description" content="Interactive 3D Rubik's cube simulator with a step-by-step coach. Works on your phone.">
+<meta name="theme-color" content="#050507">
+<title>EzRubik — Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23111114'/%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5' fill='%23e0202c'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5' fill='%23ffd23f'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5' fill='%230fa958'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%231f6ff2'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5' fill='%23ff8a1f'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5' fill='%23b9abff'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5' fill='%2336d67e'/%3E%3Crect x='20' y='20' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/fonts/bevietnam.css">
+<link rel="stylesheet" href="./assets/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="studio-body" data-lang="en">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav studio-nav glass">
+  <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>EzRubik</a>
+  <nav aria-label="Sections">
+    <a href="./index.html#guide" data-i18n="nav.guide">Solve</a>
+    <a href="./index.html#basics" data-i18n="nav.basics">Basics</a>
+    <a href="./index.html#history" data-i18n="nav.history">Story</a>
+  </nav>
+  <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">
+    <span data-lang-label="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-lang-label="vi">VI</span>
+  </button>
+</header>
+
+<main class="studio">
+  <section class="studio-stage stage reveal in"><canvas id="cube-studio" aria-label="3D Rubik's cube"></canvas></section>
+
+  <section class="studio-panel glass">
+    <div class="studio-bar">
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="controls">
+        <button class="btn primary" id="btn-scramble" type="button" data-i18n="hero.scramble">Scramble</button>
+        <button class="btn" id="btn-solve" type="button" data-i18n="hero.solve">Solve it for me</button>
+        <button class="btn ghost" id="btn-reset" type="button" data-i18n="hero.reset">Reset</button>
+        <button class="btn ghost" id="btn-undo" type="button" data-i18n="hero.undo">Undo</button>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-head">
+        <span class="eyebrow" id="step-label"></span>
+        <h2 id="step-title"></h2>
+      </div>
+      <p class="goal-text" id="step-goal"></p>
+      <div class="chips" id="move-chips" aria-live="polite"></div>
+      <div class="controls">
+        <button class="btn" id="btn-next-move" type="button" data-i18n="guide.showMe"></button>
+        <button class="btn ghost" id="btn-play-step" type="button" data-i18n="guide.playStep"></button>
+      </div>
+      <details class="tips">
+        <summary data-i18n="guide.tipsTitle"></summary>
+        <ul id="tips"></ul>
+      </details>
+    </div>
+
+    <div class="pad-wrap">
+      <p class="eyebrow" data-i18n="studio.pad.title"></p>
+      <p class="muted pad-hint" data-i18n="studio.pad.hint"></p>
+      <div class="pad" id="pad"></div>
+      <p class="muted pad-hint desktop-only"><span data-i18n="studio.keyboard.title"></span> — <span data-i18n="studio.keyboard.text"></span></p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./src/studio.js"></script>
+</body>
+</html>
