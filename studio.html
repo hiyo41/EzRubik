@@ -29,7 +29,7 @@
 <main class="studio">
   <section class="studio-stage stage reveal in">
     <canvas id="cube-studio" aria-label="3D Rubik's cube" data-i18n-attr="aria-label:a11y.cube"></canvas>
-    <p class="stage-hint"><b data-i18n="studio.turn.title"></b><span data-i18n="studio.turn.text"></span><b data-i18n="studio.slice.title"></b><span data-i18n="studio.slice.text"></span></p>
+    <p class="stage-hint" data-i18n="studio.stageHint"></p>
   </section>
 
   <section class="studio-panel glass">
@@ -48,6 +48,7 @@
         <span class="eyebrow" id="step-label"></span>
         <h2 id="step-title"></h2>
       </div>
+      <div class="step-bar" id="step-bar" aria-hidden="true"></div>
       <p class="goal-text" id="step-goal"></p>
       <div class="chips" id="move-chips" aria-live="polite"></div>
       <div class="controls">

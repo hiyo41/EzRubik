@@ -48,11 +48,15 @@ export function createSession(onChange, View) {
         const steps = solve(cube);
         plan = { steps, flat: steps.flatMap(s => s.moves), pos: 0 };
       }
-      let doneMoves = plan.pos;
+      // A step is done only when every step before it is done too (a later step may need no
+      // moves while the cube is still scrambled).
+      let reached = true, doneMoves = plan.pos;
       return plan.steps.map(s => {
         const moves = s.moves.slice(Math.min(doneMoves, s.moves.length));
         doneMoves = Math.max(0, doneMoves - s.moves.length);
-        return { key: s.key, moves, done: moves.length === 0 };
+        const done = reached && moves.length === 0;
+        if (moves.length) reached = false;
+        return { key: s.key, moves, done };
       });
     },
     scramble() {

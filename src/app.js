@@ -5,7 +5,7 @@ import { FACE_HEX } from './cube.js';
 /* ---------- shared cube: hero teaser + guide view show the same state ---------- */
 const session = createSession(render);
 session.addView($('#cube-main'), { autoRotate: true });
-session.addView($('#cube-guide'));
+session.addView($('#cube-guide'), { zoom: 1.25 });
 
 $('#btn-scramble').onclick = $('#btn-scramble2').onclick = () => session.scramble();
 $('#btn-reset').onclick = () => session.reset();

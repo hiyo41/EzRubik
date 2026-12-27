@@ -3,11 +3,15 @@ import { $, initLang, renderStatic, createSession, statusText, stepChips, esc, t
 import { prepareFast } from './fast.js';
 
 const session = createSession(render);
-session.addView($('#cube-studio'), { zoom: 1.3 });
+// A wide screen has room for a smaller cube; on a phone it should fill the stage.
+session.addView($('#cube-studio'), { zoom: matchMedia('(min-width:960px)').matches ? 1.1 : 1.12 });
 let redrawPad = () => {};
 
 function render() {
-  $('#status').textContent = statusText(session);
+  const solved = session.cube.isSolved();
+  const status = $('#status');
+  status.textContent = statusText(session);
+  status.classList.toggle('ok', solved);
   const busy = session.auto || session.fast;
   $('#btn-scramble').disabled = $('#btn-solve').disabled = busy;
   $('#btn-undo').disabled = busy || !session.history.length;
@@ -16,6 +20,7 @@ function render() {
   // The guide's steps do not describe the shortcut, so the coach waits while it plays.
   if (session.fast) return;
   const steps = session.plan(), idx = steps.findIndex(s => !s.done);
+  $('#step-bar').innerHTML = steps.map((s, i) => `<i class="${s.done ? 'done' : i === idx ? 'on' : ''}"></i>`).join('');
   $('#btn-next-move').disabled = $('#btn-play-step').disabled = busy || idx < 0;
   if (idx < 0) {
     $('#step-label').textContent = t('studio.coach');
