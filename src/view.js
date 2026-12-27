@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
-import { COLOR_HEX_OF_LETTER } from './cube.js';
+import { COLOR_HEX_OF_LETTER, FACES_COLOR } from './cube.js';
 
 // Clockwise quarter turn per face: rotation axis (positive direction) and the layer on it.
 // [axis, layer]; the slices M, E, S turn the middle layer in the direction of L, D and F.
@@ -74,6 +74,7 @@ export class CubeView {
   #zoom = 1;
   #lastT = 0;
   #dead = false;
+  #finishing = false;
 
   constructor(canvas, { interactive = true, onMove = null, autoRotate = false, zoom = 1 } = {}) {
     this.#zoom = zoom;
@@ -114,7 +115,7 @@ export class CubeView {
       for (const f in STICKER_N) {
         const [nx, ny, nz] = STICKER_N[f];
         if (nx * x + ny * y + nz * z !== 1) continue;
-        const sticker = new THREE.Mesh(stickerGeo, stickerMats[f]);
+        const sticker = new THREE.Mesh(stickerGeo, stickerMats[FACES_COLOR[f]]);
         sticker.position.set(nx * 0.475, ny * 0.475, nz * 0.475);
         sticker.rotation.set(...STICKER_ROT[f]);
         sticker.userData.n = new THREE.Vector3(nx, ny, nz);
@@ -199,14 +200,16 @@ export class CubeView {
 
   dispose() {
     this.#dead = true;
-    this.#sync();
+    cancelAnimationFrame(this.#raf);
+    this.#raf = 0;
+    this.#finishNow();
     this.#events.abort();
     this.#io.disconnect();
     this.#ro.disconnect();
     document.removeEventListener('visibilitychange', this.#onVisibility);
     const seen = new Set();
     this.#scene.traverse(o => {
-      for (const r of [o.geometry, o.material]) if (r && !seen.has(r)) { seen.add(r); r.dispose(); }
+      for (const r of [o.geometry, o.material, o.material?.map]) if (r && !seen.has(r)) { seen.add(r); r.dispose(); }
     });
     this.#scene.environment.dispose();
     this.#renderer.dispose();
@@ -253,12 +256,16 @@ export class CubeView {
   // Apply the running turn and everything queued at once, without animating (used by setState and
   // when the canvas is off-screen or the tab is hidden, so callers never wait on a paused loop).
   #finishNow() {
-    this.#pump();
-    while (this.#anim) {
-      const anim = this.#anim;
-      this.#pivot.rotation[anim.axis] = anim.angle;
-      this.#bake(anim);
-    }
+    if (this.#finishing) return;
+    this.#finishing = true;
+    try {
+      this.#pump();
+      while (this.#anim) {
+        const anim = this.#anim;
+        this.#pivot.rotation[anim.axis] = anim.angle;
+        this.#bake(anim);
+      }
+    } finally { this.#finishing = false; }
   }
 
   // ---- interaction -----------------------------------------------------------------------------
@@ -270,7 +277,7 @@ export class CubeView {
     const r = this.#canvas.getBoundingClientRect();
     this.#ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     this.#ray.setFromCamera(this.#ndc, this.#camera);
-    const hit = this.busy ? null : this.#ray.intersectObjects(this.#cubies, false)[0];
+    const hit = this.busy || !this.onMove ? null : this.#ray.intersectObjects(this.#cubies, false)[0];
     let n = null;
     if (hit) {
       // Hit normal is in cubie space; snap it to the dominant face axis (corners are rounded).

@@ -3,6 +3,14 @@ export default {
   code: 'vi',
   name: 'Tiếng Việt',
   meta: { description: 'Khối Rubik 3D tương tác, hướng dẫn giải từng bước cho người mới, tự đọc trạng thái khối sau mỗi nước, và câu chuyện về khối Rubik.' },
+  a11y: {
+    sections: 'Các mục',
+    language: 'Chuyển ngôn ngữ',
+    cube: 'Khối Rubik 3D',
+    miniCube: 'Khối Rubik nhỏ để thử các nước xoay',
+    steps: 'Các bước giải',
+    guideCube: 'Khối Rubik minh hoạ theo hướng dẫn',
+  },
   nav: { studio: 'Phòng tập', basics: 'Cơ bản', guide: 'Giải', history: 'Câu chuyện' },
   hero: {
     eyebrow: 'Hướng dẫn tương tác',
@@ -18,7 +26,7 @@ export default {
     title: 'Phòng tập',
     keyboard: {
       title: 'Bàn phím',
-      text: 'Gõ R, L, U, D, F hoặc B để xoay mặt đó theo chiều kim đồng hồ. Giữ Shift để xoay ngược chiều.',
+      text: 'Gõ R, L, U, D, F hoặc B để xoay mặt đó theo chiều kim đồng hồ, M, E hoặc S để xoay lớp giữa. Giữ Shift để xoay ngược chiều, và nhấn Backspace để hoàn tác.',
     },
     drag: { title: 'Kéo để nhìn', text: 'Kéo ở vùng trống quanh khối Rubik để xoay khối và nhìn từ mọi phía.' },
     turn: { title: 'Kéo một ô để xoay lớp', text: 'Nhấn vào một ô màu rồi kéo sang ô bên cạnh để xoay lớp đó đúng một lần. Trên điện thoại, dùng các nút xoay phía dưới.' },
@@ -38,10 +46,10 @@ export default {
   },
   basics: {
     title: 'Kiến thức cơ bản',
-    intro: 'Sáu mặt, sáu viên giữa không bao giờ di chuyển và một bảng ký hiệu ngắn gồm các nước xoay. Chỉ thế thôi là hết khối Rubik.',
+    intro: 'Sáu mặt, sáu viên giữa quy định màu, và một bảng ký hiệu ngắn gồm các nước xoay. Chỉ thế thôi là hết khối Rubik.',
     partsTitle: 'Ba loại mảnh ghép',
     parts: [
-      { name: 'Viên giữa', text: 'Một ô màu. Nó không bao giờ rời khỏi mặt của mình, nên mặt cũng được gọi theo màu của nó: viên giữa trắng luôn nằm đối diện viên giữa vàng.' },
+      { name: 'Viên giữa', text: 'Một ô màu. Các nước xoay mặt không bao giờ làm nó rời khỏi mặt của mình, nên mặt cũng được gọi theo màu của nó: viên giữa trắng luôn nằm đối diện viên giữa vàng.' },
       { name: 'Viên cạnh', text: 'Hai ô màu, tổng cộng 12 viên. Một viên cạnh nằm giữa hai viên giữa.' },
       { name: 'Viên góc', text: 'Ba ô màu, tổng cộng tám viên. Một viên góc nằm giữa ba viên giữa.' },
     ],
@@ -70,7 +78,7 @@ export default {
     tryTitle: 'Chạm vào một nước đi để xem',
     factsTitle: 'Vì sao nó khó',
     facts: [
-      { value: '43 triệu tỷ', label: 'Trạng thái có thể có. Chỉ một trong đó là đã giải xong.' },
+      { value: '43 tỷ tỷ', label: 'Trạng thái có thể có. Chỉ một trong đó là đã giải xong.' },
       { value: '20', label: 'Nước đi luôn đủ để giải, từ bất kỳ vị trí nào.' },
       { value: '7', label: 'Bước trong phương pháp cho người mới.' },
       { value: '6', label: 'Phút để học công thức đầu tiên.' },
@@ -114,17 +122,17 @@ export default {
         goal: 'Cả mặt dưới là màu trắng, và hàng dưới cùng của mọi mặt bên khớp với viên giữa của mặt đó.',
         body:
           '<p>Mỗi viên góc có ba ô màu. Một viên góc trắng thuộc về tầng dưới, nằm giữa hai viên giữa trùng với hai màu còn lại của nó. Ví dụ viên góc trắng–xanh lá–đỏ nằm ở chỗ viên giữa trắng, xanh lá và đỏ gặp nhau.</p>' +
-          "<p><strong>Cách làm:</strong> tìm một viên góc trắng ở tầng trên. Xoay mặt trên cho viên đó nằm ngay trên vị trí cần đặt, ở góc trước-phải-trên. Rồi lặp <code>R U R' U'</code> cho tới khi viên góc vào đúng chỗ với ô trắng hướng xuống. Cần 1, 3 hoặc 5 vòng, tuỳ vào hướng của ô trắng.</p>" +
-          "<p>Nếu một viên góc trắng ở tầng dưới nhưng bị xoay sai hoặc sai vị trí, hãy xoay mặt dưới cho vị trí đó về góc trước-phải-dưới, rồi làm <code>R U R'</code> một lần. Viên góc sẽ được đưa lên tầng trên, và bạn lắp nó theo cách bình thường.</p>",
-        alg: "R U R' U' — đặt viên góc ở vị trí trước-phải-trên rồi lặp lại cho tới khi đúng. Dùng R U R' một lần để đưa viên góc sai ra khỏi tầng dưới.",
+          "<p><strong>Cách làm:</strong> tìm một viên góc trắng ở tầng trên và chỉ xoay mặt trên cho tới khi viên đó nằm ngay trên vị trí cần đặt. Rồi dùng cách lắp ngắn tuỳ theo hướng của ô trắng. Ở vị trí trước-phải: trắng hướng lên → <code>R F R' F' U' R'</code>; trắng hướng sang phải → <code>F R' F' R</code>; trắng hướng ra trước → <code>U R U' R'</code>. Chỉ một lần lắp là viên góc vào đúng chỗ với ô trắng hướng xuống.</p>" +
+          "<p>Với vị trí dưới khác, dùng chuỗi tương tự nhưng đổi sang hai mặt bên của vị trí đó. Nếu viên góc trắng đang ở tầng dưới nhưng bị xoay sai hoặc sai vị trí, hãy đưa nó lên bằng ba nước: xoay mặt bên cạnh viên đó, xoay <code>U</code>, rồi xoay mặt bên đó trở lại (ở trước-phải-dưới là <code>R U R'</code>). Viên góc lên tầng trên mà chữ thập vẫn nguyên vẹn, sẵn sàng để canh và lắp lại bình thường.</p>",
+        alg: "R F R' F' U' R' (trắng hướng lên), F R' F' R (trắng hướng sang phải) hoặc U R U' R' (trắng hướng ra trước) — một lần lắp cho viên góc nằm trên đúng vị trí của nó, đổi sang hai mặt bên của vị trí cho các góc khác. Đưa viên góc dưới sai chỗ lên bằng mặt bên của nó, U, rồi mặt bên đó trở lại, ví dụ R U R'.",
         tips: [
-          'Nếu viên góc không chịu vào chỗ → hãy kiểm tra nó có nằm ngay trên vị trí cần đặt, ở góc trước-phải-trên hay không. Đưa viên đến đó bằng cách xoay mặt trên, không xoay cả khối.',
-          'Nếu bạn đã làm bốn nước hai hoặc bốn lần mà chưa thấy gì → đó là bình thường. Hãy tiếp tục: viên góc chỉ vào đúng chỗ sau số vòng lẻ (1, 3 hoặc 5).',
-          "Nếu viên góc ở tầng trên nhưng bị xoay sai, ô trắng nằm ở mặt bên → đó là trạng thái bình thường trước khi viên vào chỗ. Giữ viên đó ngay trên vị trí cần đặt và lặp R U R' U' cho tới khi ô trắng hướng xuống.",
-          "Nếu viên góc trắng ở tầng dưới nhưng bị xoay sai hoặc sai vị trí → xoay mặt dưới để đưa vị trí đó về góc trước-phải-dưới và làm R U R' một lần. Viên góc sẽ được đưa lên tầng trên.",
+          'Nếu viên góc không chịu vào chỗ → hãy kiểm tra nó có nằm ngay trên đúng vị trí cần đặt hay không. Canh viên bằng cách xoay mặt trên, không xoay cả khối.',
+          'Nếu sau một lần lắp mà viên góc vẫn chưa vào → hãy xem ô trắng đã hướng về đâu trước khi bắt đầu và dùng đúng chuỗi. Trắng hướng lên, sang phải và ra trước mỗi trường hợp có chuỗi riêng.',
+          'Nếu viên góc ở tầng trên có ô trắng nằm ở mặt bên → đó là bình thường. Giữ viên đó ngay trên vị trí cần đặt và dùng chuỗi ứng với mặt đang có ô trắng.',
+          "Nếu viên góc trắng ở tầng dưới nhưng bị xoay sai hoặc sai vị trí → đưa nó lên bằng ba nước: mặt bên của nó, U, rồi mặt bên đó trở lại (ở trước-phải-dưới là R U R'). Chữ thập vẫn nguyên vẹn.",
           'Nếu mặt trắng trông đã xong nhưng một ô ở hàng dưới của mặt bên bị sai → có hai viên góc bị hoán đổi. Lấy một viên ra, giải viên kia, rồi quay lại với viên này. Bước này chỉ xong khi hàng dưới cùng của mọi mặt bên đều khớp.',
-          'Nếu bạn xoay khối để đưa viên góc về phía trước → hãy cầm lại đúng cách: trắng ở dưới, xanh lá ở trước, vàng ở trên. Bốn nước đó chỉ có tác dụng từ góc nhìn này.',
-          'Nếu lặp lại nhiều lần mà không có gì thay đổi → bạn đang làm trên sai viên. Trước mỗi vòng, hãy kiểm tra viên cần giải đang nằm ở góc trước-phải-trên.',
+          'Nếu bạn xoay khối để đưa viên góc về phía trước → hãy cầm lại đúng cách: trắng ở dưới, xanh lá ở trước, vàng ở trên. Các chuỗi lắp được viết cho góc nhìn này, nên hãy giữ khối đứng yên.',
+          'Nếu một lần lắp không đưa viên góc vào chỗ → bạn đang làm nhầm viên hoặc nhầm trường hợp hướng của ô trắng. Hãy kiểm tra cả hai trước khi thử lại.',
         ],
       },
       middle: {
@@ -134,11 +142,11 @@ export default {
           '<p>Tầng giữa có bốn viên cạnh, không viên nào có ô màu trắng hoặc vàng. Hãy tìm một viên ở tầng trên. Xoay mặt trên cho ô màu bên của viên đó khớp với viên giữa phía dưới, tạo thành hình chữ T nhỏ dựng đứng.</p>' +
           '<p>Ô màu nằm trên mặt vàng cho biết viên cạnh đi về đâu: sang bên trái hay bên phải chữ T.</p>' +
           "<ol><li>Nếu viên đi sang phải, làm <code>U R U' R' U' F' U F</code>.</li><li>Nếu viên đi sang trái, làm <code>U' L' U L U F U' F'</code>.</li></ol>" +
-          '<p>Làm tới khi cả bốn viên vào chỗ. Các viên góc không hề bị đụng tới trong bước này.</p>',
+          '<p>Làm tới khi cả bốn viên vào chỗ. Nếu vị trí cần đặt đang có viên khác, cứ lắp bình thường: viên đúng sẽ vào chỗ còn viên cũ bị đẩy lên tầng trên. Nếu tầng trên không còn viên cạnh giữa nào, hãy làm công thức lắp nhắm vào một vị trí đang kẹt một lần để đẩy viên đó ra. Các viên góc không hề bị đụng tới trong bước này.</p>',
         alg: "U R U' R' U' F' U F — khi viên cạnh đi sang phải. Khi đi sang trái: U' L' U L U F U' F'.",
         tips: [
-          'Nếu viên cạnh đã ở tầng giữa nhưng sai vị trí hoặc bị lật ngược → đưa vị trí đó về trước-phải và làm công thức bên phải một lần. Viên cạnh sẽ bật ra, và bạn có thể đặt lại cho đúng.',
-          'Nếu không tìm thấy viên nào không có màu trắng hoặc vàng → cả bốn viên đã ở tầng giữa rồi. Một trong đó đang sai chỗ: hãy lấy viên đó ra và làm lại.',
+          'Nếu viên cạnh đã ở tầng giữa nhưng sai vị trí hoặc bị lật ngược → làm công thức lắp nhắm vào vị trí đó một lần để đẩy viên cạnh lên tầng trên, rồi đặt lại cho đúng. Nút chỉ nước tiếp theo sẽ chọn đúng mặt cần xoay.',
+          'Nếu không tìm thấy viên nào không có màu trắng hoặc vàng ở tầng trên → cả bốn viên đã ở tầng giữa rồi. Nếu bước chưa xong thì có viên đang sai chỗ: hãy đẩy nó lên bằng công thức lắp nhắm vào vị trí đó, rồi làm lại từ đầu với nó.',
           'Nếu viên vào sai bên → bạn đã chọn trái/phải quá sớm. Nhìn ô màu trên mặt vàng: nó cho biết viên cạnh cần nằm sát viên giữa nào. Lấy viên ra và dùng công thức còn lại.',
           'Nếu mặt trắng bị tách rời → một nước xoay mặt bên sai chiều. Hãy bấm Hoàn tác và đi chậm lại, mỗi lần một ký tự.',
           'Nếu ô màu bên không khớp với viên giữa nào → chỉ xoay mặt trên mà thôi. Xoay mặt bên lúc này sẽ phá hỏng những tầng bạn đã giải.',
@@ -151,17 +159,17 @@ export default {
         goal: 'Mặt vàng có chữ thập: cả bốn ô màu trên các viên cạnh của mặt này đều màu vàng. Các ô màu ở mặt bên chưa cần quan tâm.',
         body:
           '<p>Bước này không giải gì cả, chỉ lật các ô màu mà thôi. Hãy chỉ nhìn các ô vàng trên các viên cạnh ở mặt vàng. Chúng tạo thành một trong bốn hình: chấm (không có ô vàng nào), chữ L (hai ô cạnh nhau), đường thẳng hoặc chữ thập.</p>' +
-          "<p><code>F R U R' U' F'</code> đưa bạn lên một cấp: từ chấm lên chữ L, từ chữ L lên đường thẳng, từ đường thẳng lên chữ thập. Trước mỗi vòng, chữ L phải nằm ở góc trái-phía sau của mặt vàng và đường thẳng phải nằm ngang từ trái sang phải. Nếu hình đang ở chỗ khác, chỉ xoay mặt vàng để đưa nó về đúng chỗ.</p>" +
-          '<p>Xem hình, chỉnh vị trí, làm công thức, rồi xem lại. Lặp lại cho tới khi chữ thập xuất hiện.</p>',
-        alg: "F R U R' U' F' — từ chấm lên chữ L, chữ L lên đường thẳng, đường thẳng lên chữ thập. Tối đa ba vòng.",
+          "<p>Có hai chuỗi sáu nước để lật: <code>F R U R' U' F'</code> và chuỗi ngược của nó <code>F U R U' R' F'</code>. Chỉ xoay mặt vàng để canh hình cho chuỗi — nút chỉ nước tiếp theo sẽ cho biết các nước canh chính xác. Một số hình chữ L và đường thẳng lên thẳng chữ thập nhờ dạng ngược, còn hình chấm cần hai vòng.</p>" +
+          '<p>Xem hình, chỉnh bằng mặt vàng, làm chuỗi, rồi xem lại. Hướng dẫn chọn dạng ngắn hơn và dừng ngay khi chữ thập xuất hiện — tối đa hai vòng.</p>',
+        alg: "F R U R' U' F', hoặc chuỗi ngược F U R U' R' F' — kèm các nước canh mặt vàng. Hầu hết hình chỉ cần một vòng; hình chấm cần hai.",
         tips: [
-          'Nếu đã làm công thức mà hình không đổi → hình đã ở sai vị trí trước khi bạn bắt đầu. Xoay mặt vàng, đưa chữ L về góc trái-phía sau hoặc đường thẳng nằm ngang, rồi thử lại.',
+          'Nếu làm chuỗi mà hình không đổi → hình đã ở sai vị trí cho dạng đó trước khi bạn bắt đầu. Xoay mặt vàng để canh lại, hoặc để nút chỉ nước tiếp theo chọn dạng và cách canh.',
           'Nếu không chắc đang thấy hình gì → hãy đếm số ô vàng trên các viên cạnh. Không có ô nào là chấm, hai ô cạnh nhau là chữ L, hai ô đối diện nhau là đường thẳng, bốn ô là chữ thập.',
           'Nếu mặt trắng bị tách rời → nước xoay mặt trước sai chiều. F là xoay theo chiều kim đồng hồ khi nhìn vào mặt trước, còn nước cuối F\' là ngược lại. Hãy hoàn tác và làm từng ký tự một.',
           'Nếu màu ở các cạnh bên của chữ thập bị lệch → đó là điều bình thường. Chưa có gì ở mặt bên cần quan tâm cho tới bước cuối.',
-          'Nếu đã làm công thức ba lần mà vẫn chưa có chữ thập → hãy đếm lại các nước đi. Công thức có sáu nước, bắt đầu và kết thúc bằng nước xoay mặt trước.',
-          'Nếu bạn nghiêng khối để xem các ô vàng → hãy đặt khối trở lại trước khi tiếp tục: trắng ở dưới, xanh lá ở trước, vàng ở trên. Công thức chỉ có tác dụng từ góc nhìn này.',
-          'Nếu hình có thay đổi nhưng không bao giờ thành chữ thập → bạn đang bỏ qua bước chỉnh vị trí. Hãy chỉnh hình trước mỗi vòng, không chỉ trước vòng đầu.',
+          'Nếu đã làm hai vòng mà vẫn chưa có chữ thập → hãy kiểm tra lại các nước đi. Mỗi dạng có sáu nước, bắt đầu và kết thúc bằng nước xoay mặt trước; hướng dẫn không bao giờ cần quá hai vòng.',
+          'Nếu bạn nghiêng khối để xem các ô vàng → hãy đặt khối trở lại trước khi tiếp tục: trắng ở dưới, xanh lá ở trước, vàng ở trên. Các chuỗi chỉ có tác dụng từ góc nhìn này.',
+          'Nếu hình có thay đổi nhưng không bao giờ thành chữ thập → hình đã không được canh trước một vòng nào đó. Hãy canh hình trước mỗi vòng, không chỉ trước vòng đầu.',
         ],
       },
       pllCorners: {
@@ -169,15 +177,15 @@ export default {
         goal: 'Mỗi viên góc vàng nằm giữa hai viên giữa tương ứng. Các viên góc có thể vẫn bị xoay sai, nên mặt vàng chưa hoàn thành.',
         body:
           '<p>Một viên góc đúng chỗ khi hai màu bên của nó khớp với hai viên giữa kề bên. Chưa cần quan tâm ô vàng đang hướng về phía nào.</p>' +
-          "<p>Xoay mặt vàng cho đúng một viên góc duy nhất đúng chỗ. Đưa viên đó về góc trước-phải, rồi làm <code>U R U' L' U R' U' L</code>. Ba viên góc còn lại xoay vòng cho tới khi mỗi viên nằm giữa đúng hai viên giữa. Có thể bạn cần làm công thức hai lần.</p>" +
-          "<p>Nếu chưa có viên góc nào đúng chỗ, hoặc có hai viên góc bị hoán đổi cho nhau, hãy làm <code>R U R' U' R' F R2 U' R' U' R U R' F'</code> một lần. Công thức này hoán đổi hai viên góc. Sau đó tiếp tục với công thức ở trên.</p>",
-        alg: "U R U' L' U R' U' L — giữ nguyên viên góc trước-phải và di chuyển ba viên còn lại. Lặp lại cho tới khi mọi viên góc nằm đúng giữa hai viên giữa. Nếu chưa có viên nào đúng hoặc có hai viên bị hoán đổi, hãy làm R U R' U' R' F R2 U' R' U' R U R' F' một lần trước.",
+          "<p>Xoay mặt vàng cho tới khi có một viên góc đúng chỗ. Đưa viên đó về góc trước-phải, rồi xoay ba viên còn lại bằng <code>U R U' L' U R' U' L</code>. Chuỗi ngược <code>L' U R U' L U R' U'</code> xoay chúng theo chiều kia; hãy dùng chiều nào đưa chúng về gần đúng chỗ hơn. Nếu chưa có viên góc nào đúng chỗ, hãy làm một vòng xoay rồi nhìn lại xem đã có viên nào đúng chỗ để canh chưa.</p>" +
+          '<p>Sau mỗi vòng, chỉ xoay mặt vàng để đưa một viên đã đúng chỗ về lại góc trước-phải trước vòng tiếp theo. Tối đa hai vòng là đủ. Nút chỉ nước tiếp theo sẽ chọn các nước xoay mặt vàng và chiều xoay vòng cho bạn.</p>',
+        alg: "U R U' L' U R' U' L — giữ nguyên viên trước-phải và xoay ba viên còn lại. Chuỗi ngược: L' U R U' L U R' U'. Tối đa hai vòng kèm các nước xoay mặt vàng.",
         tips: [
           'Nếu mọi viên góc đều đúng chỗ nhưng các ô vàng lại hướng ra mặt bên → các viên đã đúng vị trí, chỉ chưa được xoay. Bước này đã xong, việc xoay là bước tiếp theo.',
-          'Nếu chưa có viên góc nào đúng chỗ → làm R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\' một lần để hoán đổi hai viên góc, rồi tiếp tục với công thức chính.',
-          'Nếu có hai viên góc đúng chỗ → hai viên còn lại bị hoán đổi cho nhau. Hãy làm R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\' một lần, rồi nhìn lại.',
+          'Nếu chưa có viên góc nào đúng chỗ → làm một vòng xoay ở bất kỳ vị trí nào rồi nhìn lại; thường sẽ có một viên đúng chỗ. Canh viên đó về trước-phải rồi tiếp tục.',
+          'Nếu có hai viên góc đúng chỗ → hai viên còn lại chưa vào chỗ. Hãy kiểm tra viên trước-phải có phải một trong hai viên đúng chỗ trước mỗi vòng; nút chỉ nước tiếp theo sẽ chọn cách canh và chiều xoay phù hợp.',
           'Nếu bạn xoay cả khối để đưa viên góc về trước-phải → hãy xoay mặt vàng thay thế. Mặt trắng vẫn ở dưới và xanh lá vẫn ở phía trước.',
-          'Nếu các viên góc cứ di chuyển mãi mà không vào đúng chỗ → kiểm tra viên góc ở trước-phải có thật sự đúng chỗ trước khi bạn bắt đầu hay không. Nếu chưa đúng, công thức sẽ di chuyển nhầm ba viên khác.',
+          'Nếu các viên góc cứ di chuyển mãi mà không vào đúng chỗ → khi dùng chuỗi xoay vòng, hãy kiểm tra viên góc ở trước-phải có thật sự đúng chỗ trước khi bắt đầu hay không. Nếu chưa đúng, chuỗi sẽ xoay nhầm ba viên khác.',
           'Nếu viên góc đúng chỗ nhưng "bị ngược" → vẫn được tính là đã đúng vị trí. Một viên đúng vị trí khi hai màu bên của nó khớp, bất kể ô vàng hướng về đâu.',
           'Nếu mặt trắng hoặc tầng giữa bị hỏng → nước xoay L sai chiều. L\' là xoay ngược chiều kim đồng hồ của mặt trái, như khi bạn nhìn thẳng vào mặt trái. Hãy hoàn tác và thử lại.',
         ],
@@ -186,14 +194,14 @@ export default {
         title: 'Xoay các viên góc vàng',
         goal: 'Cả mặt vàng đồng một màu.',
         body:
-          "<p>Bước này xoay từng viên góc cho tới khi ô vàng của nó hòa vào mặt vàng. Một chuỗi nước ngắn làm tất cả: <code>R' D' R D</code>.</p>" +
-          "<p>Xoay mặt vàng cho một viên góc còn cần xoay nằm ở trước-phải. Làm <code>R' D' R D</code> hai hoặc bốn lần, cho tới khi ô vàng của viên đó hòa vào mặt vàng. Rồi dừng lại, chỉ xoay mặt vàng để đưa viên góc chưa giải tiếp theo về trước-phải, và lặp lại.</p>" +
+          "<p>Bước này xoay từng viên góc cho tới khi ô vàng của nó hòa vào mặt vàng. Một chuỗi ngắn làm được việc đó: <code>R' D' R D</code>. Chuỗi ngược của nó là <code>D' R' D R</code>, xoay theo chiều kia.</p>" +
+          "<p>Xoay mặt vàng cho một viên góc còn cần xoay nằm ở trước-phải. Nếu ô vàng của viên đó hướng sang phải, làm <code>R' D' R D</code> hai lần. Nếu ô vàng hướng ra trước, làm chuỗi ngược <code>D' R' D R</code> hai lần (làm chuỗi đầu bốn lần cũng được). Khi ô vàng của viên đó đã hòa vào mặt vàng, dừng lại, chỉ xoay mặt vàng để đưa viên chưa giải tiếp theo về trước-phải, và lặp lại.</p>" +
           '<p>Phần còn lại của khối sẽ trông như bị xáo trộn trong lúc bạn làm. Không sao cả. Đừng dừng giữa chừng và đừng xoay mặt nào khác giữa hai viên góc. Khối Rubik sẽ tự hàn gắn khi viên góc cuối cùng được xoay xong.</p>',
-        alg: "R' D' R D — lặp 2 hoặc 4 lần trên viên góc ở trước-phải, rồi xoay mặt vàng để đưa viên góc tiếp theo đến đó.",
+        alg: "R' D' R D hai lần khi ô vàng của viên góc hướng sang phải; D' R' D R hai lần khi ô vàng hướng ra trước (chuỗi ngược). Rồi xoay mặt vàng để đưa viên góc chưa giải tiếp theo về trước-phải.",
         tips: [
           'Nếu khối trông như bị xáo trộn sau vài vòng → cứ tiếp tục. Lúc này chỉ có mặt vàng đang được giải; phần còn lại sẽ trở lại khi viên góc cuối cùng được xoay xong.',
           'Nếu bạn xoay cả khối để với tới viên góc tiếp theo → đừng làm vậy. Chỉ xoay mặt vàng. Xoay cả khối sẽ đổi mặt trước, và chuỗi nước không còn đúng nữa.',
-          'Nếu ô vàng vẫn hướng ra bên sau bốn vòng → bạn đã dừng sớm hoặc làm thừa nước. Mỗi viên góc cần hai hoặc bốn vòng, không bao giờ là một, ba hoặc năm.',
+          "Nếu ô vàng vẫn hướng ra bên sau hai vòng → hãy kiểm tra đã chọn đúng chiều theo mặt mà ô vàng đang hướng tới chưa: hướng sang phải dùng R' D' R D hai lần, hướng ra trước dùng D' R' D R hai lần. Nếu làm ngược chiều thì sẽ cần bốn vòng.",
           'Nếu mặt vàng đã xong nhưng phần khác của khối lộn xộn → bạn đã xoay mặt khác giữa hai viên góc, hoặc dừng trước khi viên cuối cùng xong. Hãy hoàn tác về đầu bước này và làm lại mà không ngắt quãng.',
           'Nếu viên góc ở trước-phải đã có màu vàng → hãy để yên nó. Xoay mặt vàng để đưa một viên chưa giải đến đó. Xoay viên đã xong sẽ làm hỏng viên đó.',
           'Nếu các nước đi có vẻ ngược → kiểm tra dấu phẩy trên đầu. R\' và D\' là xoay ngược chiều kim đồng hồ của mặt phải và mặt dưới, như khi bạn nhìn thẳng vào từng mặt.',
@@ -205,14 +213,14 @@ export default {
         goal: 'Khối Rubik đã giải xong: mỗi mặt chỉ còn một màu.',
         body:
           '<p>Ba viên cạnh vàng đang lệch, hoặc cả bốn. Xoay mặt vàng cho ít nhất một viên cạnh nằm giữa hai viên giữa trùng với hai màu của nó. Thường thì đã có sẵn một viên đúng.</p>' +
-          "<p>Đặt khối sao cho viên đúng đó nằm ở phía sau, rồi làm <code>R U' R U R U R U' R' U' R2</code>. Ba viên còn lại dịch một chỗ. Kiểm tra khối: nếu chưa xong, chỉnh lại như cũ và làm công thức thêm lần nữa.</p>" +
-          '<p>Nếu cả bốn viên đều sai, hãy làm công thức một lần ở bất kỳ vị trí. Khi đó sẽ có một viên đúng, và bạn có thể tiếp tục.</p>',
-        alg: "R U' R U R U R U' R' U' R2 — giữ viên cạnh phía sau và di chuyển ba viên còn lại. Tối đa hai vòng.",
+          "<p>Đặt viên đúng đó ở phía sau và xoay ba viên còn lại bằng <code>R U' R U R U R U' R' U' R2</code>. Chuỗi ngược <code>R2 U R U R' U' R' U' R' U R'</code> xoay chúng theo chiều kia. Kiểm tra khối: nếu chưa xong, hãy canh lại một viên đúng ở phía sau và dùng dạng phù hợp — tối đa hai vòng.</p>" +
+          '<p>Nếu cả bốn viên đều sai, hãy làm một vòng ở bất kỳ vị trí rồi nhìn lại; thường sẽ có một viên đúng. Khi đó đặt viên đúng ở phía sau và tiếp tục. Hướng dẫn cũng xoay mặt vàng ở cuối để canh lại các viên góc.</p>',
+        alg: "R U' R U R U R U' R' U' R2 — giữ viên cạnh phía sau và di chuyển ba viên còn lại. Chuỗi ngược: R2 U R U R' U' R' U' R' U R'. Kèm các nước xoay mặt vàng, tối đa hai vòng.",
         tips: [
-          'Nếu làm công thức mà khối chưa xong → vẫn còn một viên cạnh sai chỗ. Xoay mặt vàng để tìm viên đúng, đặt nó ở phía sau, và làm công thức lại.',
-          'Nếu không tìm thấy viên nào đúng → làm công thức một lần ở bất kỳ vị trí, rồi nhìn lại. Lúc này sẽ có một viên đúng.',
-          'Nếu bạn đặt viên đúng ở phía trước hoặc mặt bên → công thức sẽ di chuyển nhầm ba viên khác. Viên đúng phải nằm ở phía sau.',
-          'Nếu mặt trắng bị tách rời → nước xoay mặt phải sai chiều, hoặc bạn quên R2 cuối cùng. Hãy hoàn tác và đếm: tổng cộng mười một nước, nước cuối là nửa vòng.',
+          'Nếu làm chuỗi mà khối chưa xong → vẫn còn một viên cạnh sai chỗ. Xoay mặt vàng để tìm viên đúng, đặt nó ở phía sau, và dùng dạng xoay ba viên còn lại theo đúng chiều.',
+          'Nếu không tìm thấy viên nào đúng → làm một vòng ở bất kỳ vị trí, rồi nhìn lại. Thường sẽ có một viên đúng.',
+          'Nếu bạn đặt viên đúng ở phía trước hoặc mặt bên → chuỗi sẽ di chuyển nhầm ba viên khác. Viên đúng phải nằm ở phía sau.',
+          'Nếu mặt trắng bị tách rời → nước xoay mặt phải sai chiều, hoặc bạn quên R2 ở cuối (hay R2 ở đầu của dạng ngược). Hãy hoàn tác và đếm: tổng cộng mười một nước, một đầu là nửa vòng.',
           'Nếu khối đã giải xong chỉ trừ mặt vàng bị xoay lệch → chỉ cần xoay mặt vàng cho thẳng lại. Bạn đã làm được rồi.',
           'Nếu bạn xoay khối để đưa viên cạnh về phía sau → hãy xoay mặt vàng thay thế. Mặt trắng vẫn ở dưới và xanh lá vẫn ở trước.',
           'Nếu hai vòng vẫn chưa giải xong → kiểm tra viên cạnh ở phía sau có khớp cả hai viên giữa trước mỗi vòng hay không. Một viên "gần đúng" chỉ trông đúng từ một mặt.',
@@ -279,7 +287,7 @@ export default {
       { term: 'Ký hiệu (Notation)', text: "Các chữ cái dùng để ghi lại nước đi: R, L, U, D, F và B, kèm dấu ' và số 2 cho các biến thể." },
       { term: 'Tầng (Layer)', text: 'Một lớp của khối Rubik: trên, giữa hoặc dưới. Phương pháp cho người mới giải từng tầng một.' },
       { term: 'Mặt (Face)', text: 'Một trong sáu mặt phẳng của khối, gọi theo màu viên giữa: mặt trắng, mặt xanh lá, v.v.' },
-      { term: 'Viên giữa (Centre)', text: 'Một ô màu duy nhất ở giữa một mặt. Viên giữa không bao giờ di chuyển, nên nó quyết định nơi mỗi viên khác phải nằm.' },
+      { term: 'Viên giữa (Centre)', text: 'Một ô màu duy nhất ở giữa một mặt. Các nước xoay mặt không bao giờ làm các viên giữa đổi chỗ, nên chúng quyết định nơi mỗi viên khác phải nằm.' },
       { term: 'Viên cạnh (Edge)', text: 'Viên có hai ô màu. Có tất cả 12 viên, và bốn viên nằm quanh mỗi viên giữa.' },
       { term: 'Viên góc (Corner)', text: 'Viên có ba ô màu. Có tất cả tám viên, mỗi góc khối một viên.' },
       { term: 'F2L', text: 'Hai tầng đầu (First Two Layers). Phương pháp nhanh hơn, giải cùng lúc một viên góc và một viên cạnh của tầng giữa.' },

@@ -25,7 +25,8 @@ node --test test/
 ## Layout
 
 - `index.html`, `assets/` — page, styles, fonts
-- `src/cube.js`, `src/solve.js` — cube model and the beginner-method solver (pure JS, tested)
+- `src/cube.js`, `src/solve.js`, `src/session.js` — cube model, beginner-method solver and shared session state (pure JS, tested)
+- `src/fast.js` — two-phase (Kociemba) solver behind the Studio's "Solve it for me": about 20 moves from any position; its tables are built in idle moments after the page loads
 - `src/view.js` — three.js viewer
 - `src/i18n/` — English and Vietnamese copy
 

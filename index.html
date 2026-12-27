@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" data-i18n-attr="content:meta.description" content="An interactive 3D Rubik's cube, a step-by-step beginner guide that reads your cube, and the story of the cube. English / Tiáº¿ng Viá»‡t.">
+<meta name="description" data-i18n-attr="content:meta.description" content="An interactive 3D Rubik's cube, a step-by-step beginner guide that reads your cube, and the story of the cube. English / Tiếng Việt.">
 <meta name="theme-color" content="#050507">
+<title>EzRubik — Solve the cube</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23111114'/%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5' fill='%23e0202c'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5' fill='%23ffd23f'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5' fill='%230fa958'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%231f6ff2'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5' fill='%23ff8a1f'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5' fill='%23b9abff'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5' fill='%2336d67e'/%3E%3Crect x='20' y='20' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' rx='7' width='32' height='32' style='background:transparent'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23111114'/%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5' fill='%23e0202c'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5' fill='%23ffd23f'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5' fill='%230fa958'/%3E%3Crect x='13' y='13' width='6" height="6" rx="1.5" fill="%231f6ff2"/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5' fill='%23ff8a1f'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5' fill='%23b9abff'/%3E%3Crect x='13' y='20' width='6" height="6" rx="1.5" fill="%2336d67e"/%3E%3Crect x='20' y='20' width='6' height='6' rx='1.5' fill='%23f4f4f5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/fonts/bevietnam.css">
 <link rel="stylesheet" href="./assets/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
@@ -16,13 +16,13 @@
 
 <header class="nav glass">
   <a class="brand" href="#studio"><span class="brand-mark" aria-hidden="true"></span>EzRubik</a>
-  <nav aria-label="Sections">
+  <nav aria-label="Sections" data-i18n-attr="aria-label:a11y.sections">
     <a href="./studio.html" data-i18n="nav.studio">Studio</a>
     <a href="#basics" data-i18n="nav.basics">Basics</a>
     <a href="#guide" data-i18n="nav.guide">Solve</a>
     <a href="#history" data-i18n="nav.history">Story</a>
   </nav>
-  <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">
+  <button class="lang" id="lang-toggle" type="button" aria-label="Switch language" data-i18n-attr="aria-label:a11y.language">
     <span data-lang-label="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-lang-label="vi">VI</span>
   </button>
 </header>
@@ -44,10 +44,9 @@
         <li><b data-i18n="studio.turn.title">Drag a sticker to turn</b><span data-i18n="studio.turn.text"></span></li>
         <li><b data-i18n="studio.slice.title">Middle slice</b><span data-i18n="studio.slice.text"></span></li>
         <li><b data-i18n="studio.drag.title">Drag to look</b><span data-i18n="studio.drag.text"></span></li>
-        <li><b data-i18n="studio.pad.title">Move buttons</b><span data-i18n="studio.pad.hint"></span></li>
       </ul>
     </div>
-    <div class="hero-stage reveal"><canvas id="cube-main" aria-label="3D Rubik's cube"></canvas></div>
+    <div class="hero-stage reveal"><canvas id="cube-main" aria-label="3D Rubik's cube" data-i18n-attr="aria-label:a11y.cube"></canvas></div>
   </section>
 
   <section id="basics" class="section">
@@ -69,7 +68,7 @@
         <div class="moves" data-list="notation"></div>
         <button class="btn small ghost" id="btn-mini-reset" type="button" data-i18n="hero.reset">Reset</button>
       </div>
-      <div class="notation-stage"><canvas id="cube-mini" aria-label="Mini cube for trying moves"></canvas></div>
+      <div class="notation-stage"><canvas id="cube-mini" aria-label="Mini cube for trying moves" data-i18n-attr="aria-label:a11y.miniCube"></canvas></div>
     </div>
   </section>
 
@@ -80,7 +79,7 @@
       <p class="lede" data-i18n="guide.intro"></p>
     </div>
     <div class="guide-layout">
-      <ol class="steps glass reveal" id="step-list" aria-label="Steps"></ol>
+      <ol class="steps glass reveal" id="step-list" aria-label="Steps" data-i18n-attr="aria-label:a11y.steps"></ol>
       <div class="guide-panel reveal">
         <div class="card glass" id="step-card" hidden>
           <p class="eyebrow" id="step-label"></p>
@@ -103,7 +102,7 @@
           <p data-i18n="guide.solvedText"></p>
           <div class="controls"><button class="btn primary" id="btn-scramble2" type="button" data-i18n="guide.scramble"></button></div>
         </div>
-        <div class="guide-stage reveal"><canvas id="cube-guide" aria-label="Cube that follows the guide"></canvas></div>
+        <div class="guide-stage reveal"><canvas id="cube-guide" aria-label="Cube that follows the guide" data-i18n-attr="aria-label:a11y.guideCube"></canvas></div>
       </div>
     </div>
   </section>

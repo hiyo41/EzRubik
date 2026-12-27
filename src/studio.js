@@ -1,5 +1,6 @@
 // Simulator page: a full-screen cube plus a coach that reads the cube. Phones first.
-import { $, initLang, renderStatic, createSession, statusText, stepChips, esc, t, get, movePad, solve } from './common.js';
+import { $, initLang, renderStatic, createSession, statusText, stepChips, esc, t, get, movePad } from './common.js';
+import { prepareFast } from './fast.js';
 
 const session = createSession(render);
 session.addView($('#cube-studio'), { zoom: 1.3 });
@@ -7,11 +8,14 @@ let redrawPad = () => {};
 
 function render() {
   $('#status').textContent = statusText(session);
-  const busy = session.auto;
+  const busy = session.auto || session.fast;
   $('#btn-scramble').disabled = $('#btn-solve').disabled = busy;
   $('#btn-undo').disabled = busy || !session.history.length;
+  $('#btn-next-move').disabled = $('#btn-play-step').disabled = busy;
 
-  const steps = solve(session.cube), idx = steps.findIndex(s => !s.done);
+  // The guide's steps do not describe the shortcut, so the coach waits while it plays.
+  if (session.fast) return;
+  const steps = session.plan(), idx = steps.findIndex(s => !s.done);
   $('#btn-next-move').disabled = $('#btn-play-step').disabled = busy || idx < 0;
   if (idx < 0) {
     $('#step-label').textContent = t('studio.coach');
@@ -27,21 +31,23 @@ function render() {
   $('#step-goal').textContent = step.goal;
   $('#move-chips').innerHTML = stepChips(moves);
   $('#move-chips .next').onclick = () => session.userMove(moves[0]);
-  $('#btn-play-step').onclick = () => session.run(moves.slice(1), 2.2);
+  $('#btn-play-step').onclick = () => session.run(moves, 2.2);
   $('#tips').innerHTML = step.tips.map(x => `<li>${esc(x)}</li>`).join('');
 }
 
 $('#btn-scramble').onclick = () => session.scramble();
-$('#btn-solve').onclick = () => session.run(solve(session.cube).flatMap(s => s.moves), 2.4);
+$('#btn-solve').onclick = () => session.solve();
 $('#btn-reset').onclick = () => session.reset();
 $('#btn-undo').onclick = () => session.undo();
 $('#btn-next-move').onclick = () => $('#move-chips .next')?.click();
+// Build the fast solver's tables while the page is idle, so Solve does not wait for them.
+prepareFast();
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
   const k = e.key.toUpperCase();
   if (k === 'BACKSPACE') { e.preventDefault(); session.undo(); }
   else if (k.length === 1 && 'URFDLBMES'.includes(k)) session.userMove(k + (e.shiftKey ? "'" : ''));
 });
 
 redrawPad = movePad($('#pad'), m => session.userMove(m));
-initLang(() => { renderStatic(); render(); redrawPad(); });
+initLang(() => { document.title = 'EzRubik — ' + t('studio.title'); renderStatic(); render(); redrawPad(); });

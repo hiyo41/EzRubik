@@ -3,6 +3,14 @@ export default {
   code: 'en',
   name: 'English',
   meta: { description: "An interactive 3D Rubik's cube, a step-by-step beginner guide that reads your cube after every move, and the story of the cube." },
+  a11y: {
+    sections: 'Sections',
+    language: 'Switch language',
+    cube: "3D Rubik's cube",
+    miniCube: 'Mini cube for trying moves',
+    steps: 'Steps',
+    guideCube: 'Cube that follows the guide',
+  },
   nav: { studio: 'Studio', basics: 'Basics', guide: 'Solve', history: 'Story' },
   hero: {
     eyebrow: 'Interactive guide',
@@ -16,7 +24,7 @@ export default {
   },
   studio: {
     title: 'Studio',
-    keyboard: { title: 'Keyboard', text: 'Type R, L, U, D, F or B to turn that face clockwise. Hold Shift to turn it the other way.' },
+    keyboard: { title: 'Keyboard', text: 'Type R, L, U, D, F or B to turn that face clockwise, M, E or S for the middle slices. Hold Shift to turn the other way, and press Backspace to undo.' },
     drag: { title: 'Drag to look', text: 'Drag the empty space around the cube to turn it and peek at every face.' },
     turn: { title: 'Drag a sticker to turn', text: 'Press on a sticker and drag toward a neighbour to turn that layer once. On a phone, use the move buttons below.' },
     slice: { title: 'Middle slice', text: 'Drag a sticker from the middle row or column of a face to turn the slice between two faces (M, E, S).' },
@@ -31,14 +39,14 @@ export default {
       idle: 'Ready when you are.',
       busy: 'Solving…',
     },
-    moveCount: '{n} moves',
+    moveCount: '{n} move{s}',
   },
   basics: {
     title: 'The basics',
-    intro: 'Six faces, six centres that never move, and a short alphabet of turns. That is the whole cube.',
+    intro: 'Six faces, six centres that fix the colours, and a short alphabet of turns. That is the whole cube.',
     partsTitle: 'Three kinds of piece',
     parts: [
-      { name: 'Centre', text: 'One sticker. It never leaves its face, so it names the face: the white centre is always opposite the yellow one.' },
+      { name: 'Centre', text: 'One sticker. Face turns never move it, so it names the face: the white centre is always opposite the yellow one.' },
       { name: 'Edge', text: 'Two stickers, twelve in total. An edge belongs between two centres.' },
       { name: 'Corner', text: 'Three stickers, eight in total. A corner sits between three centres.' },
     ],
@@ -111,17 +119,17 @@ export default {
         goal: 'The whole bottom face is white, and the bottom row of every side face matches its centre.',
         body:
           '<p>Each corner has three stickers. A white corner belongs in the bottom layer, between the two centres that match its other two colours. The white-green-red corner, for example, sits where the white, green and red centres meet.</p>' +
-          "<p><strong>How to do it:</strong> find a white corner in the top layer. Turn the top face until it sits directly above its home, at the top-front-right. Then repeat <code>R U R' U'</code> until the corner drops in with white facing down. It takes 1, 3 or 5 rounds, depending on which way the white sticker points.</p>" +
-          "<p>If a white corner is in the bottom layer but twisted or in the wrong slot, turn the bottom face until that slot is at the bottom-front-right, then do <code>R U R'</code> once. The corner lifts up into the top layer, where you can insert it the normal way.</p>",
-        alg: "R U R' U' — with the corner at the top-front-right, repeat until it sits correctly. Use R U R' once to lift a wrong corner out of the bottom layer.",
+          "<p><strong>How to do it:</strong> find a white corner in the top layer and turn only the top face until it sits directly above its home slot. Then use the short insert for the way its white sticker points. At the front-right slot: white on top → <code>R F R' F' U' R'</code>; white on the right → <code>F R' F' R</code>; white on the front → <code>U R U' R'</code>. One insert drops the corner home with white facing down.</p>" +
+          "<p>For another bottom slot, use the same sequence rotated to that slot's side faces. If a white corner is in the bottom layer but twisted or in the wrong slot, lift it out with three turns: turn its side face, turn <code>U</code>, then turn that side face back (at bottom-front-right that is <code>R U R'</code>). It comes up to the top layer with the cross intact, ready to be lined up and inserted normally.</p>",
+        alg: "R F R' F' U' R' (white on top), F R' F' R (white on right) or U R U' R' (white on front) — one insert for a corner above its home slot, rotated to the slot's side faces for other corners. Lift a wrong bottom corner with its side face, U, side face back, e.g. R U R'.",
         tips: [
-          'If the corner will not drop in → check that it is directly above its home slot, at the top-front-right. Move it there with turns of the top face, not by turning the cube.',
-          'If you did the four moves two or four times and nothing happened → that is normal. Keep going: the corner clicks into place after an odd number of rounds (1, 3 or 5).',
-          "If a corner is in the top layer but twisted, with white on the side → that is normal before it drops in. Keep it above its home and repeat R U R' U' until white faces down.",
-          "If a white corner is in the bottom layer but twisted or in the wrong slot → turn the bottom face to bring that slot to the bottom-front-right and do R U R' once. The corner lifts up into the top layer.",
+          'If the corner will not drop in → check that it sits directly above its own home slot. Line it up with turns of the top face, not by turning the cube.',
+          'If the corner still sticks out after an insert → check where its white sticker pointed before you started and use the matching sequence. White on top, right and front each have their own insert.',
+          "If a corner in the top layer has white on the side → that is normal. Keep it above its home and use the sequence for the face its white sticker is on.",
+          "If a white corner is in the bottom layer but twisted or in the wrong slot → lift it out with three turns: its side face, U, then that side face back (R U R' at bottom-front-right). The cross stays intact.",
           'If the white face looks finished but a side sticker in the bottom row is wrong → two corners are swapped. Lift one out, solve the other, then come back to it. The step is done only when the bottom row of every side matches too.',
-          'If you turned the cube to bring a corner to the front → reset your grip: white on the bottom, green in front, yellow on top. The four moves only work from that angle.',
-          'If you have repeated many times with no change → you are working on the wrong corner. Before every round, check that the corner you want is at the top-front-right.',
+          'If you turned the cube to bring a corner to the front → reset your grip: white on the bottom, green in front, yellow on top. The insert sequences are written for that grip.',
+          'If an insert does not put the corner home → you are working on the wrong corner or the wrong white-sticker case. Check both before trying again.',
         ],
       },
       middle: {
@@ -131,11 +139,11 @@ export default {
           '<p>The middle layer has four edges, and none of them has a white or a yellow sticker. Find one of them in the top layer. Turn the top face until its side sticker matches the centre below it, so the edge and the centre make a small upright T.</p>' +
           '<p>The sticker on the yellow face tells you where the edge goes: to the left or to the right of the T.</p>' +
           "<ol><li>If the edge goes to the right, do <code>U R U' R' U' F' U F</code>.</li><li>If the edge goes to the left, do <code>U' L' U L U F U' F'</code>.</li></ol>" +
-          '<p>Keep going until all four edges are in place. The corners are never touched in this step.</p>',
+          '<p>Keep going until all four edges are in place. If the home slot still holds another piece, insert anyway: the right edge drops in and the old piece pops out to the top. If no middle edge is in the top layer, do the matching insert aimed at a stuck slot once to pop its piece out. The corners are never touched in this step.</p>',
         alg: "U R U' R' U' F' U F — when the edge goes to the right. When it goes to the left: U' L' U L U F U' F'.",
         tips: [
-          'If an edge is in the middle layer but wrong or flipped → hold that slot at the front-right and do the right-hand algorithm once. The edge pops out, and you can place it properly.',
-          'If you cannot find an edge without white or yellow stickers → all four are already in the middle layer. One of them is in the wrong slot: pop it out and start again with it.',
+          'If an edge is in the middle layer but wrong or flipped → do the matching insert aimed at that slot once to pop it out to the top layer, then place it properly. The next-move button picks the right turn for the slot.',
+          'If you cannot find an edge without white or yellow stickers in the top layer → all four are already in the middle layer. One of them is in the wrong slot: pop it out with the matching insert, then start again with it.',
           'If the edge went in on the wrong side → you picked left or right too early. Look at the sticker on the yellow face: it shows the centre the edge must sit against. Pop the edge out and use the other algorithm.',
           'If the white face came apart → a side turn went the wrong way. Use Undo and go slowly, one letter at a time.',
           'If the side sticker will not match any centre → turn only the top face. Turning a side face here breaks the layers you have already solved.',
@@ -148,17 +156,17 @@ export default {
         goal: 'The yellow face shows a cross: all four edge stickers on it are yellow. The side stickers do not matter yet.',
         body:
           '<p>Nothing gets solved in this step. Things get flipped. Look only at the yellow stickers on the edges of the yellow face. They make one of four shapes: a dot (no yellow edges), an L (two side by side), a line or a cross.</p>' +
-          "<p><code>F R U R' U' F'</code> moves you one shape forward: dot, then L, then line, then cross. Before each round, the L must sit at the back-left of the yellow face and the line must run across from left to right. If the shape is somewhere else, turn only the yellow face to move it there.</p>" +
-          '<p>Check the shape, set it, do the algorithm, and check again. Repeat until the cross appears.</p>',
-        alg: "F R U R' U' F' — dot to L, L to line, line to cross. Up to three rounds.",
+          "<p>Two six-turn sequences do the flipping: <code>F R U R' U' F'</code> and its reverse <code>F U R U' R' F'</code>. Turn only the yellow face to line the shape up for the sequence — the next-move button shows the exact setup. Some L and line shapes go straight to the cross with the reverse form, and the dot takes two rounds.</p>" +
+          '<p>Check the shape, set it with the yellow face, do the sequence, and check again. The guide picks the shorter form and stops as soon as the cross appears — at most two rounds.</p>',
+        alg: "F R U R' U' F', or its reverse F U R U' R' F' — with yellow-face setup turns. Most shapes need one round; the dot needs two.",
         tips: [
-          'If you did the algorithm and the shape did not change → the shape was in the wrong position before you started. Turn the yellow face to put the L at the back-left or the line across, then try again.',
+          'If you did the sequence and the shape did not change → it was in the wrong position for that form before you started. Turn the yellow face to line it up, or let the next-move button pick the form and setup.',
           'If you are not sure which shape you see → count the yellow edge stickers. None is a dot, two side by side is an L, two opposite each other is a line, four is the cross.',
-          'If the white face came apart → a front turn went the wrong way. F is clockwise as you look at the front face, and the last move F\' is the reverse. Undo and go one letter at a time.',
+          "If the white face came apart → a front turn went the wrong way. F is clockwise as you look at the front face, and the last move F' is the reverse. Undo and go one letter at a time.",
           'If the side colours of the cross edges are mixed → that is correct for now. Nothing on the sides matters until the last step.',
-          'If you have done the algorithm three times with no cross → count your moves. The sequence has six turns and starts and ends with a front turn.',
-          'If you tilted the cube to check the yellow stickers → set it back down before you continue: white on the bottom, green in front, yellow on top. The algorithm only works from that angle.',
-          'If the shape changes but never reaches the cross → you are skipping the set-up. Set the shape before every round, not only before the first.',
+          'If you have done two rounds with no cross → check your moves. Each form has six turns and starts and ends with a front turn; the guide never needs more than two rounds.',
+          'If you tilted the cube to check the yellow stickers → set it back down before you continue: white on the bottom, green in front, yellow on top. The sequences only work from that angle.',
+          'If the shape changes but never reaches the cross → the shape was not set up before a round. Set the shape before every round, not only before the first.',
         ],
       },
       pllCorners: {
@@ -166,31 +174,31 @@ export default {
         goal: 'Every yellow corner sits between its two matching centres. The corners may still be twisted, so the yellow face is not finished yet.',
         body:
           '<p>A corner is in the right place when its two side colours match the two centres beside it. It does not matter which way the yellow sticker points yet.</p>' +
-          "<p>Turn the yellow face until exactly one corner is in the right place. Put that corner at the front-right, then do <code>U R U' L' U R' U' L</code>. The other three corners move around until each one sits between its matching centres. You may need the algorithm twice.</p>" +
-          "<p>If no corner is in the right place, or two corners are simply swapped, do <code>R U R' U' R' F R2 U' R' U' R U R' F'</code> once. It swaps two corners. Then continue with the algorithm above.</p>",
-        alg: "U R U' L' U R' U' L — keeps the front-right corner and moves the other three. Repeat until every corner sits between its centres. If no corner is right or two are simply swapped, first do R U R' U' R' F R2 U' R' U' R U R' F' once.",
+          "<p>Turn the yellow face until one corner is in the right place. Put that corner at the front-right, then cycle the other three with <code>U R U' L' U R' U' L</code>. Its reverse, <code>L' U R U' L U R' U'</code>, cycles them the other way; use whichever direction moves them toward their homes. If no corner is in the right place yet, do one cycle, then look again for a corner you can line up.</p>" +
+          '<p>After each cycle, turn only the yellow face to put a placed corner at the front-right again before the next round. Two rounds are enough. The next-move button picks the yellow-face turns and cycle direction for you.</p>',
+        alg: "U R U' L' U R' U' L — keeps the front-right corner and cycles the other three. Reverse: L' U R U' L U R' U'. Two rounds with yellow-face turns are enough.",
         tips: [
           'If every corner is between the right centres but the yellow stickers point sideways → the corners are placed, not twisted. That is this step done. Twisting comes next.',
-          'If no corner is in the right place → do R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\' once to swap two corners, then continue with the algorithm.',
-          'If two corners are in the right place → the other two are simply swapped. Do R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\' once, then look again.',
+          'If no corner is in the right place → do one corner cycle from any position and look again; usually a corner is placed now. Line it up at the front-right and continue.',
+          'If two corners are in the right place → the other two are not placed yet. Check that the front-right corner is one of the placed ones before each cycle; the next-move button chooses the setup and direction.',
           'If you turned the whole cube to bring a corner to the front-right → turn the yellow face instead. The white face stays on the bottom and green stays in front.',
-          'If the corners keep moving but never land → check that the corner at the front-right really was in the right place before you started. If it was not, the algorithm moves the wrong three.',
+          'If the corners keep moving but never land → when using the corner cycle, check that the corner at the front-right really was in the right place before you started. If it was not, the cycle moves the wrong three.',
           'If a corner is right but "the wrong way round" → that still counts as placed. A corner is placed when its two side colours match, whichever way the yellow sticker points.',
-          'If the white face or the middle layer broke → an L turn went the wrong way. L\' is a counter-clockwise turn of the left face, as if you were looking straight at it. Undo and try again.',
+          "If the white face or the middle layer broke → an L turn went the wrong way. L' is a counter-clockwise turn of the left face, as if you were looking straight at it. Undo and try again.",
         ],
       },
       ollCorners: {
         title: 'Twist the yellow corners',
         goal: 'The whole yellow face is yellow.',
         body:
-          "<p>This step twists each corner until its yellow sticker joins the yellow face. One short sequence does all the work: <code>R' D' R D</code>.</p>" +
-          "<p>Turn the yellow face until a corner that still needs twisting is at the front-right. Do <code>R' D' R D</code> two or four times, until that corner's yellow sticker joins the face. Then stop, turn only the yellow face to bring the next unsolved corner to the front-right, and repeat.</p>" +
+          "<p>This step twists each corner until its yellow sticker joins the yellow face. One short sequence does the work: <code>R' D' R D</code>. Its reverse, <code>D' R' D R</code>, twists the other way.</p>" +
+          "<p>Turn the yellow face until a corner that still needs twisting is at the front-right. If its yellow sticker faces right, do <code>R' D' R D</code> twice. If it faces front, do the reverse <code>D' R' D R</code> twice (doing the first sequence four times also works). Once that corner's yellow sticker joins the face, stop, turn only the yellow face to bring the next unsolved corner to the front-right, and repeat.</p>" +
           '<p>The rest of the cube will look broken while you work. It is not. Do not stop halfway and do not turn any other face between corners. The cube repairs itself when the last corner is twisted.</p>',
-        alg: "R' D' R D — repeat it 2 or 4 times on the corner at the front-right, then turn the yellow face to bring the next corner there.",
+        alg: "R' D' R D twice when the corner's yellow sticker faces right; D' R' D R twice when it faces front (the reverse sequence). Then turn the yellow face to bring the next unsolved corner to the front-right.",
         tips: [
           'If the cube looks scrambled after a few rounds → keep going. Only the yellow face is being solved right now; the rest comes back when the last corner is twisted.',
           'If you turned the whole cube to reach the next corner → do not. Turn only the yellow face. Turning the cube changes which face is front, and the sequence stops working.',
-          'If a yellow sticker still points sideways after four rounds → you stopped early or did extra moves. Each corner takes two or four rounds, never one, three or five.',
+          "If a yellow sticker still points sideways after two rounds → check you used the direction for the face it points to: right uses R' D' R D twice, front uses D' R' D R twice. The other direction would need four rounds.",
           'If the yellow face is done but the rest of the cube is a mess → you turned another face between corners, or stopped before the last corner was finished. Undo back to the start of this step and repeat it without pauses.',
           'If the corner at the front-right is already yellow → leave it alone. Turn the yellow face to bring an unsolved corner there instead. Twisting a finished corner un-solves it.',
           'If your moves feel backwards → check the apostrophes. R\' and D\' are counter-clockwise turns of the right and bottom faces, as if you were looking straight at each one.',
@@ -201,15 +209,15 @@ export default {
         title: 'Line up the yellow edges',
         goal: 'The cube is solved: every face is a single colour.',
         body:
-          '<p>Three yellow edges are out of line, or all four are. Turn the yellow face until at least one edge sits between the two centres that match its colours. Usually one edge is right already.</p>' +
-          "<p>Put the cube so that solved edge is at the back, then do <code>R U' R U R U R U' R' U' R2</code>. The other three edges move around one place. Check the cube: if it is not solved yet, set it up the same way and run the algorithm again.</p>" +
-          '<p>If all four edges are wrong, do the algorithm once from any position. Then one edge will be right, and you can continue.</p>',
-        alg: "R U' R U R U R U' R' U' R2 — keeps the back edge and moves the other three. Up to two rounds.",
+          '<p>Three yellow edges are out of line, or all four. Turn the yellow face until at least one edge sits between the two centres that match its colours. Usually one edge is right already.</p>' +
+          "<p>Put that solved edge at the back and cycle the other three with <code>R U' R U R U R U' R' U' R2</code>. The reverse sequence <code>R2 U R U R' U' R' U' R' U R'</code> cycles them the other way. Check the cube: if it is not solved yet, line up an edge at the back again and use the form that fits — at most two rounds.</p>" +
+          '<p>If all four edges are wrong, do one cycle from any position and look again; often one edge becomes right. Then put it at the back and continue. The guide also turns the yellow face at the end to line the corners back up.</p>',
+        alg: "R U' R U R U R U' R' U' R2 — keeps the back edge and moves the other three. Reverse: R2 U R U R' U' R' U' R' U R'. With yellow-face turns, at most two rounds.",
         tips: [
-          'If the algorithm did not solve the cube → one edge is still out of place. Turn the yellow face to find the edge that is right, put it at the back, and do the algorithm again.',
-          'If you cannot find an edge that is right → do the algorithm once from any position, then look again. One edge will be right now.',
-          'If you held a correct edge at the front or the side → the algorithm moves the wrong three edges. The correct edge has to be at the back.',
-          'If the white face came apart → a right turn went the wrong way, or you missed the final R2. Undo and count: eleven turns in total, and the last one is a half turn.',
+          'If the sequence did not solve the cube → one edge is still out of place. Turn the yellow face to find an edge that is right, put it at the back, and use the form that moves the remaining three the right way.',
+          'If you cannot find an edge that is right → do one cycle from any position, then look again. Often one edge will be right now.',
+          'If you held a correct edge at the front or the side → the cycle moves the wrong three edges. The correct edge has to be at the back.',
+          'If the white face came apart → a right turn went the wrong way, or you missed the final R2 (or opening R2 of the reverse form). Undo and count: eleven turns in total, and one end is a half turn.',
           'If the cube is solved except that the yellow face is turned → just turn the yellow face to line it up. You did it.',
           'If you spun the cube to put the edge at the back → turn the yellow face instead. The white face stays on the bottom and green stays in front.',
           'If two rounds did not solve it → check that the edge at the back matched both of its centres before each round. A nearly-right edge looks right from one side only.',
@@ -276,7 +284,7 @@ export default {
       { term: 'Notation', text: 'The letters used to write moves down: R, L, U, D, F and B, with \' and 2 for variations.' },
       { term: 'Layer', text: 'One slice of the cube: top, middle or bottom. The beginner method solves one layer at a time.' },
       { term: 'Face', text: 'One of the six flat sides of the cube, named after its centre colour: white face, green face and so on.' },
-      { term: 'Centre', text: 'The single-colour piece in the middle of a face. Centres never move, so they fix where every other piece belongs.' },
+      { term: 'Centre', text: 'The single-colour piece in the middle of a face. Face turns never move centres, so they fix where every other piece belongs.' },
       { term: 'Edge', text: 'A piece with two stickers. There are twelve, and four of them sit around each centre.' },
       { term: 'Corner', text: 'A piece with three stickers. There are eight, one at each corner of the cube.' },
       { term: 'F2L', text: 'First two layers. A faster method that solves a corner and an edge of the middle layer together.' },
