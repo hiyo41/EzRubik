@@ -1,6 +1,8 @@
 // Beginner layer-by-layer solver in one fixed grip: white on D, yellow on U, green in front,
 // red on the right. Face turns only.
-import { FACES_COLOR } from './cube.js';
+import { Cube, FACES_COLOR } from './cube.js';
+
+const inverse = moves => moves.slice().reverse().map(m => (m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m + "'"));
 
 export const STEP_KEYS = ['cross', 'corners', 'middle', 'ollEdges', 'pllCorners', 'ollCorners', 'pllEdges'];
 
@@ -79,17 +81,29 @@ function crossStep(c, out) {
   }
 }
 
-// `R U R' U'` repeated until the corner at URF drops into DFR solved (odd counts leave it there;
-// the bottom layer is left intact). The slot is rotated to DFR first, so `colours` is the
-// corner's own colours rather than DFR's.
-function dropsIn(c, n, colours) {
-  const t = c.clone();
-  for (let i = 0; i < n; i++) t.alg("R U R' U'");
-  return sameSet(CORNER.DFR.map(i => t.state[i]), colours) && t.state[CORNER.DFR[0]] === BOTTOM;
+// Merge neighbouring turns of the same face (D D2 → D', U U' → nothing).
+function simplify(moves) {
+  const out = [];
+  const q = m => (m.endsWith('2') ? 2 : m.endsWith("'") ? 3 : 1);
+  for (const m of moves) {
+    const last = out[out.length - 1];
+    if (!last || last[0] !== m[0]) { out.push(m); continue; }
+    out.pop();
+    out.push(...turns(m[0], q(last) + q(m)));
+  }
+  return out;
 }
 
-// Step 2: bottom corners. The bottom slot is turned to DFR, the corner is turned above it at URF,
-// then R U R' U' drops it in; the D set-up turn is undone afterwards.
+// Step 2: bottom corners. The bottom slot is turned to DFR and the corner is turned above it at
+// URF; a short insert then drops it in. The D set-up turn is undone afterwards.
+// Insert for a corner at URF above its slot DFR, by where its white sticker faces (U, R or F):
+// the shortest sequences, found by search, that keep the cross and the other bottom corners solved.
+const CORNER_INSERT = {
+  U: ['R', 'F', "R'", "F'", "U'", "R'"],
+  R: ['F', "R'", "F'", 'R'],
+  F: ['U', 'R', "U'", "R'"],
+};
+
 function cornersStep(c, out) {
   const go = runner(c, out);
   for (const T of DCORNERS) {
@@ -103,7 +117,7 @@ function cornersStep(c, out) {
     }
     const k = dShift(T, 'DFR');
     go(turns('D', k), turns('U', uShift(slot, 'URF')));
-    for (let n = [1, 3, 5].find(n => dropsIn(c, n, colours)); n > 0; n--) go('R', 'U', "R'", "U'");
+    go(CORNER_INSERT['URF'[CORNER.URF.findIndex(i => c.state[i] === BOTTOM)]]);
     go(turns('D', -k));
   }
 }
@@ -231,8 +245,9 @@ const STEPS = { cross: crossStep, corners: cornersStep, middle: middleStep, ollE
 export function solve(cube) {
   const c = cube.clone();
   return STEP_KEYS.map(key => {
-    const moves = [];
-    STEPS[key](c, moves);
+    const raw = [];
+    STEPS[key](c, raw);
+    const moves = simplify(raw);
     return { key, moves, done: moves.length === 0 };
   });
 }

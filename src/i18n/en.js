@@ -17,7 +17,8 @@ export default {
   studio: {
     title: 'Studio',
     keyboard: { title: 'Keyboard', text: 'Type R, L, U, D, F or B to turn that face clockwise. Hold Shift to turn it the other way.' },
-    drag: { title: 'Drag to look', text: 'Drag the cube to turn it around and peek at every face.' },
+    drag: { title: 'Drag to look', text: 'Drag the empty space around the cube to turn it and peek at every face.' },
+    turn: { title: 'Drag a sticker to turn', text: 'Press on a sticker and drag toward a neighbour to turn that layer once. On a phone, use the move buttons below.' },
     autoRotate: 'Auto-spin',
     open: 'Open the simulator',
     home: 'Back to the guide',

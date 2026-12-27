@@ -288,7 +288,8 @@ export class CubeView {
       if (dx * dx + dy * dy < 12 * 12) return;
       const move = this.#dragMove(d.hit, dx, dy);
       this.#drag = null; // one gesture = one action: a sticker drag never also orbits
-      if (move) { this.turn(move); this.onMove?.(move); }
+      // The app applies the move to every viewer on the page, so this view must not also turn itself.
+      if (move) this.onMove?.(move);
       return;
     }
     const k = 0.7 * 2 * Math.PI / Math.max(this.#canvas.clientWidth, this.#canvas.clientHeight);
